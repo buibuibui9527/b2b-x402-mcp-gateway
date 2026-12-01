@@ -1,19 +1,20 @@
-# B2B, DeFi & Security Intelligence MCP Server (27-in-1 Official APIs + x402 Base USDC)
+# B2B, DeFi & Security Intelligence MCP Server (36-in-1 Official APIs + x402 Base USDC + RapidAPI)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
-[![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(27%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
+[![x402scan Verified](https://img.shields.io/badge/x402scan-37%2F37%20Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-Free%20%2F%20%249%20%2F%20%2429%20%2F%20%2499-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
+[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-x402%20Listed-14b8a6)](https://payapi.market/api/b2b-intelligence-x402-gateway-23-in-1-mcp)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(36%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-Bulk%20Actors-f59e0b)](https://apify.com/shaochen1491)
 
-> **Zero signup. Zero API keys. Zero subscriptions.**  
-> Query **27 live official public B2B, government, cybersecurity, academic, and DeFi intelligence endpoints** (plus 4 high-value composite intelligence bundles) directly via **Remote MCP**, **OpenAPI 3.1**, **Free Browser Tools**, or **x402 v2 Base Mainnet USDC micropayments** (`$0.008–$0.050/call`).
+> **Zero upstream API keys. Instant structured JSON.**  
+> Query **36 live official public B2B, government, cybersecurity, academic, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **RapidAPI (credit-card plans)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
 
 ---
 
 ## Quick Connect (Claude Desktop / Cursor / Windsurf / Any MCP Client)
 
-Add this Streamable HTTP Remote MCP server to your MCP config — no local install or API key needed:
-
+### Option 1 — Streamable HTTP Remote MCP (Zero Install)
 ```json
 {
   "mcpServers": {
@@ -23,6 +24,27 @@ Add this Streamable HTTP Remote MCP server to your MCP config — no local insta
   }
 }
 ```
+
+### Option 2 — 1-Line `npx` Stdio MCP Proxy (Direct from GitHub, Zero Dependencies)
+```json
+{
+  "mcpServers": {
+    "b2b-x402-gateway": {
+      "command": "npx",
+      "args": ["-y", "github:buibuibui9527/b2b-x402-mcp-gateway"]
+    }
+  }
+}
+```
+
+### Option 3 — Credit-Card Monthly Subscriptions (No Crypto Wallet Required)
+Subscribe directly on **[RapidAPI Hub](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**:
+- **BASIC**: `$0/mo` (100 req/mo)
+- **PRO**: `$9/mo` (2,500 req/mo)
+- **ULTRA**: `$29/mo` (15,000 req/mo)
+- **MEGA**: `$99/mo` (75,000 req/mo)
+
+---
 
 ### Discovery Endpoints for Autonomous AI Agents
 | Standard | Live URL |
@@ -38,34 +60,51 @@ Add this Streamable HTTP Remote MCP server to your MCP config — no local insta
 
 ---
 
-## All 27 Live Tools & Official Data Sources
+## Full Value Ladder (36 Live Endpoints)
 
-### Composite Intelligence Bundles (High-Value Multi-Source Briefings)
-| Tool / Slug | Combined Official Sources | x402 Price (Base USDC) | Free Browser Tool |
+### Self-Serve Prepaid API Key Passes (x402 One-Click Key Vending)
+| Tool / Slug | Credits Included | x402 Price (Base USDC) | Usage |
+| :--- | :--- | :--- | :--- |
+| `pass-starter` | **150 credits** (`b2b_live_...` API Key) | `$1.000` | Pass `X-API-Key: b2b_live_...` on any `/v1/*` call |
+| `pass-pro` | **1,000 credits** (`b2b_live_...` API Key) | `$5.000` | Check remaining balance via `GET /pass/balance` |
+
+### Flagship Enterprise Snapshot & 360° Deep Reports
+| Tool / Slug | Combined Official Sources | x402 Price (Base USDC) | Free Preview |
+| :--- | :--- | :--- | :--- |
+| `snapshot-enterprise-daily` | **8 official sources** (SEC 8-K + SEC Form D + CISA KEV + OSV + DeFiLlama + Polymarket + CoinGecko + GitHub) | `$1.000` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/snapshot-enterprise-daily) |
+| `report-company-360` | 6 sources: SEC 8-K + SEC Form D + GLEIF LEI + GitHub + HN Hiring + Crossref | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-company-360) |
+| `report-token-risk` | 6 feeds: DexScreener + GeckoTerminal + CoinGecko + DeFiLlama Chains + Stablecoins + Polymarket | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-token-risk) |
+| `report-cyber-compliance` | 4 sources: CISA KEV + OSV.dev + SEC 8-K + Federal Register | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-cyber-compliance) |
+
+### Multi-Source Composite Intelligence Bundles (`$0.045–$0.050`)
+| Tool / Slug | Combined Official Sources | x402 Price (Base USDC) | Free Preview |
 | :--- | :--- | :--- | :--- |
 | `bundle-vc-deal-flow` | SEC Form D + GitHub Breakout + HN Hiring | `$0.050` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-vc-deal-flow) |
 | `bundle-cyber-risk` | CISA KEV + OSV.dev CVEs + SEC 8-K | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-cyber-risk) |
 | `bundle-defi-macro` | DeFiLlama Chains + Stablecoins + DexScreener | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-defi-macro) |
 | `bundle-gov-procurement` | EU TED Tenders + World Bank + Federal Register | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-gov-procurement) |
 
-### Individual Official-API Tools (23 Live Endpoints)
-- **Finance & DeFi**: `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
+### Individual Official-API Tools (26 Live Endpoints, `$0.008–$0.020`)
+- **Finance, Crypto & Prediction Markets**: `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
 - **Security & Compliance**: `cisa-kev`, `osv-vulns`, `openfda-recalls`, `nhtsa-recalls`
 - **B2B, GovTech & Healthcare**: `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
 - **Developer Tools & AI Research**: `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
 
 ---
 
-## Free Preview vs. Full x402 Paid Request
+## Free Preview vs. Full Paid Request
 
 ```bash
-# 1) Free live 1-record preview (HTTP 200, zero auth)
-curl "https://b2b-x402-gateway.lushha21.workers.dev/preview/sec-form-d"
+# 1) Free live preview (HTTP 200, zero auth)
+curl "https://b2b-x402-gateway.lushha21.workers.dev/preview/coingecko-trending"
 
 # 2) Full dataset via x402 v2 Base Mainnet USDC (returns HTTP 402 + PAYMENT-REQUIRED header)
-curl -i "https://b2b-x402-gateway.lushha21.workers.dev/v1/sec-form-d?maxItems=10&daysBack=7"
+curl -i "https://b2b-x402-gateway.lushha21.workers.dev/v1/coingecko-trending"
 
-# 3) List all 27 Remote MCP tools
+# 3) Full dataset via Prepaid API Key Pass (minted via /v1/pass-starter or /v1/pass-pro)
+curl -H "X-API-Key: b2b_live_YOUR_KEY" "https://b2b-x402-gateway.lushha21.workers.dev/v1/report-token-risk"
+
+# 4) List all 36 Remote MCP tools
 curl -X POST "https://b2b-x402-gateway.lushha21.workers.dev/mcp" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
