@@ -1,7 +1,7 @@
 {
   "name": "b2b-x402-mcp-gateway",
-  "version": "2.4.0",
-  "description": "30-in-1 Zero-Key Official B2B, DeFi & Security Intelligence MCP Server (Remote HTTP + stdio proxy + x402 Base USDC)",
+  "version": "2.5.0",
+  "description": "36-in-1 Zero-Key Official B2B, DeFi & Security Intelligence MCP Server (Remote HTTP + stdio proxy + x402 Base USDC + RapidAPI)",
   "type": "module",
   "main": "server.mjs",
   "bin": {
