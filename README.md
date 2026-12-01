@@ -1,14 +1,30 @@
-# B2B, DeFi & Security Intelligence MCP Server (36-in-1 Official APIs + x402 Base USDC + RapidAPI)
+# B2B, DeFi & Security Intelligence MCP Server (39-in-1 Official APIs + Agent Skills + x402 Base USDC + RapidAPI)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
-[![x402scan Verified](https://img.shields.io/badge/x402scan-37%2F37%20Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
+[![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-Free%20%2F%20%249%20%2F%20%2429%20%2F%20%2499-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
 [![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-x402%20Listed-14b8a6)](https://payapi.market/api/b2b-intelligence-x402-gateway-23-in-1-mcp)
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(36%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(39%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-Bulk%20Actors-f59e0b)](https://apify.com/shaochen1491)
 
-> **Zero upstream API keys. Instant structured JSON.**  
-> Query **36 live official public B2B, government, cybersecurity, academic, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **RapidAPI (credit-card plans)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
+> **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
+> Query **39 live official public B2B, government, cybersecurity, crypto perpetual funding, smart-contract rug-pull audit, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **Agent Skills (`skills/`)**, **RapidAPI (credit-card plans)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
+
+---
+
+## Ready-to-Install AI Agent Skills (`SKILL.md` for Claude Code, Cursor, Codex & OpenClaw)
+
+Install our free agent workflow skills directly from this repo:
+- **[`skills/crypto-token-risk-auditor/SKILL.md`](./skills/crypto-token-risk-auditor/SKILL.md)** — Honeypot/rug-pull contract audit + Hyperliquid perp funding + 360° token risk briefing
+- **[`skills/vc-sec-due-diligence/SKILL.md`](./skills/vc-sec-due-diligence/SKILL.md)** — SEC Form D/8-K + GLEIF LEI + GitHub breakout + 360° company due diligence
+- **[`skills/zero-day-cyber-compliance/SKILL.md`](./skills/zero-day-cyber-compliance/SKILL.md)** — CISA KEV zero-days + OSV.dev CVEs + Cloudflare DNS/SPF/DMARC security grading
+
+## Copy-Paste Framework Examples (`examples/`)
+- **Coinbase AgentKit / x402-fetch (Node.js)**: [`examples/coinbase-agentkit-x402.mjs`](./examples/coinbase-agentkit-x402.mjs)
+- **LangChain / Python MCP Discovery**: [`examples/langchain-mcp.py`](./examples/langchain-mcp.py)
+- **CrewAI Custom Intelligence Tool**: [`examples/crewai-tool.py`](./examples/crewai-tool.py)
+- **RapidAPI Credit-Card Python Client**: [`examples/rapidapi-python.py`](./examples/rapidapi-python.py)
+- **Claude Desktop / Cursor MCP Config**: [`examples/claude-cursor-mcp.json`](./examples/claude-cursor-mcp.json)
 
 ---
 
@@ -84,9 +100,9 @@ Subscribe directly on **[RapidAPI Hub](https://rapidapi.com/%E9%AD%AF21/api/b2b-
 | `bundle-defi-macro` | DeFiLlama Chains + Stablecoins + DexScreener | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-defi-macro) |
 | `bundle-gov-procurement` | EU TED Tenders + World Bank + Federal Register | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-gov-procurement) |
 
-### Individual Official-API Tools (26 Live Endpoints, `$0.008–$0.020`)
-- **Finance, Crypto & Prediction Markets**: `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
-- **Security & Compliance**: `cisa-kev`, `osv-vulns`, `openfda-recalls`, `nhtsa-recalls`
+### Individual Official-API Tools (29 Live Endpoints, `$0.008–$0.020`)
+- **Finance, Crypto, Perps & Prediction Markets**: `hyperliquid-funding`, `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
+- **Security, Smart Contracts & Compliance**: `token-security-audit` (GoPlus + Honeypot.is), `domain-security-dns` (Cloudflare SPF/DMARC), `cisa-kev`, `osv-vulns`, `openfda-recalls`, `nhtsa-recalls`
 - **B2B, GovTech & Healthcare**: `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
 - **Developer Tools & AI Research**: `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
 
