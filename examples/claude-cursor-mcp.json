@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "b2b-x402-gateway-remote": {
+      "url": "https://b2b-x402-gateway.lushha21.workers.dev/mcp"
+    },
+    "b2b-x402-gateway-stdio": {
+      "command": "npx",
+      "args": ["-y", "github:buibuibui9527/b2b-x402-mcp-gateway"]
+    }
+  }
+}
