@@ -1,0 +1,19 @@
+{
+  "name": "b2b-x402-mcp-gateway",
+  "version": "2.4.0",
+  "description": "30-in-1 Zero-Key Official B2B, DeFi & Security Intelligence MCP Server (Remote HTTP + stdio proxy + x402 Base USDC)",
+  "type": "module",
+  "main": "server.mjs",
+  "bin": {
+    "b2b-x402-mcp": "server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": ["mcp", "mcp-server", "x402", "ai-agents", "base", "usdc", "defi", "sec-edgar", "cybersecurity"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/buibuibui9527/b2b-x402-mcp-gateway.git"
+  }
+}
