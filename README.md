@@ -1,4 +1,4 @@
-# B2B, DeFi & Security Intelligence MCP Server (64-in-1 Official APIs + 12 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
+# B2B, DeFi & Security Intelligence MCP Server (64-in-1 Official APIs + 14 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
 [![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
@@ -13,9 +13,11 @@
 
 ---
 
-## Ready-to-Install AI Agent Skills (12 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
+## Ready-to-Install AI Agent Skills (14 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
 
 Install our free agent workflow skills directly from this repo:
+- **[`skills/dev-trend-hn-stackoverflow-radar/SKILL.md`](./skills/dev-trend-hn-stackoverflow-radar/SKILL.md)** — Hacker News front-page / Show HN + StackOverflow pain points + GitHub breakouts + HF AI radar
+- **[`skills/fx-macro-weather-risk-oracle/SKILL.md`](./skills/fx-macro-weather-risk-oracle/SKILL.md)** — Official ECB 30+ currency FX + Open-Meteo global weather risk + Wikidata Q-IDs + RubyGems/Maven CVEs
 - **[`skills/ghsa-rdap-phishing-auditor/SKILL.md`](./skills/ghsa-rdap-phishing-auditor/SKILL.md)** — IANA RDAP domain phishing-age + Cloudflare SPF/DMARC + GitHub GHSA/CVE SecOps audit
 - **[`skills/bitcoin-dominance-macro-desk/SKILL.md`](./skills/bitcoin-dominance-macro-desk/SKILL.md)** — Bitcoin L1 mempool fees/difficulty + global BTC/ETH/SOL dominance + ETH gas macro desk
 - **[`skills/crypto-token-risk-auditor/SKILL.md`](./skills/crypto-token-risk-auditor/SKILL.md)** — Honeypot/rug-pull contract audit + Hyperliquid perp funding + 360° token risk briefing
@@ -150,11 +152,12 @@ MIT
 Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-hour build?
 
 ### Direct Zero-Fee Base x402 Shop (`$19 USDC` — Instant Download)
-- **Browse All 4 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
+- **Browse All 5 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
 - `GET /shop/buy/telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC`)
 - `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
 - `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
 - `GET /shop/buy/rdap-ghsa-kit` — Domain Phishing-Age (RDAP/DMARC) + GitHub GHSA SecOps Auditor Kit (`$19 USDC`)
+- `GET /shop/buy/btc-macro-desk-kit` — Bitcoin Mempool + Crypto Global Dominance & Hyperliquid Macro Desk Kit (`$19 USDC`)
 
 ### Credit-Card / Contra Storefront (`$29` Starter Kits & `$49–$180` 48h Custom Builds)
 - **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
