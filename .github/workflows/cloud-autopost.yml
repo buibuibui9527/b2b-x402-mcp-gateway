@@ -2,8 +2,8 @@ name: 24/7 Cloud Social Autopost & Gateway Health Monitor
 
 on:
   schedule:
-    # 04:00 UTC (12:00 Asia/Taipei) & 14:00 UTC (22:00 Asia/Taipei US/EU prime time)
-    - cron: "0 4,14 * * *"
+    # 3x/day global prime times: 01:00 UTC (09:00 TPE Asia), 09:00 UTC (17:00 TPE EU), 15:00 UTC (23:00 TPE US)
+    - cron: "0 1,9,15 * * *"
   workflow_dispatch:
 
 jobs:
