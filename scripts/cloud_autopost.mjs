@@ -82,6 +82,17 @@ const ROTATION = [
       return `Live supply-chain check: ${repo} scored ${score} via deps.dev + OSV.dev.\n\nWant your own public API or dataset wrapped into a live MCP tool + REST endpoint in 48h for $49 flat?`;
     },
   },
+  {
+    slug: "domain-whois-rdap",
+    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
+    ctaLabel: "RDAP Phishing-Age + GitHub GHSA SecOps Auditor Kit ($19 USDC · 0% Fee)",
+    format: (d, count) => {
+      const it = (d.items || [])[0] || {};
+      const dom = it.domain || "openai.com";
+      const age = it.ageDays ?? "live";
+      return `Zero-key SecOps check: ${dom} age ${age}d via IANA RDAP + live GitHub GHSA advisories.\n\nGateway just crossed ${count} live APIs + 12 MCP skills.\n\nGrab our 4 zero-key Starter Kits ($19 USDC direct):`;
+    },
+  },
 ];
 
 async function postBluesky(text, linkUrl, linkTitle, linkDesc) {

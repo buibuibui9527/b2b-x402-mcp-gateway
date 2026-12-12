@@ -1,21 +1,23 @@
-# B2B, DeFi & Security Intelligence MCP Server (56-in-1 Official APIs + Agent Skills + x402 Base USDC + RapidAPI)
+# B2B, DeFi & Security Intelligence MCP Server (60-in-1 Official APIs + 12 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
 [![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
 [![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
 [![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-32%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(56%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(60%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
 
 > **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
-> Query **56 live official public B2B, government, cybersecurity, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance & ETH gas, Solana & EVM smart-contract verification, 4-language npm/PyPI/Rust/Go/GitHub supply-chain, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
+> Query **60 live official public B2B, government, cybersecurity, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance & ETH/BTC Layer-1 mempool telemetry, Hacker News & StackOverflow dev signals, Wikidata knowledge graph, Solana & EVM smart-contract verification, 4-language npm/PyPI/Rust/Go/GitHub supply-chain, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **12 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
 
 ---
 
-## Ready-to-Install AI Agent Skills (10 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
+## Ready-to-Install AI Agent Skills (12 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
 
 Install our free agent workflow skills directly from this repo:
+- **[`skills/ghsa-rdap-phishing-auditor/SKILL.md`](./skills/ghsa-rdap-phishing-auditor/SKILL.md)** — IANA RDAP domain phishing-age + Cloudflare SPF/DMARC + GitHub GHSA/CVE SecOps audit
+- **[`skills/bitcoin-dominance-macro-desk/SKILL.md`](./skills/bitcoin-dominance-macro-desk/SKILL.md)** — Bitcoin L1 mempool fees/difficulty + global BTC/ETH/SOL dominance + ETH gas macro desk
 - **[`skills/crypto-token-risk-auditor/SKILL.md`](./skills/crypto-token-risk-auditor/SKILL.md)** — Honeypot/rug-pull contract audit + Hyperliquid perp funding + 360° token risk briefing
 - **[`skills/solana-rug-and-rust-auditor/SKILL.md`](./skills/solana-rug-and-rust-auditor/SKILL.md)** — Solana SPL token RugCheck + EVM Sourcify v2 + Rust Cargo crate CVE audit
 - **[`skills/crypto-macro-regime-radar/SKILL.md`](./skills/crypto-macro-regime-radar/SKILL.md)** — Real-time macro regime (Fear & Greed + BTC mempool + Hyperliquid OI + DeFiLlama TVL)
@@ -86,7 +88,7 @@ Install our free agent workflow skills directly from this repo:
 
 ---
 
-## Full Value Ladder (56 Live Endpoints)
+## Full Value Ladder (60 Live Endpoints)
 
 ### Self-Serve Prepaid API Key Passes (x402 One-Click Key Vending)
 | Tool / Slug | Credits Included | x402 Price (Base USDC) | Usage |
@@ -112,11 +114,11 @@ Install our free agent workflow skills directly from this repo:
 | `bundle-defi-macro` | DeFiLlama Chains + Stablecoins + DexScreener | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-defi-macro) |
 | `bundle-gov-procurement` | EU TED Tenders + World Bank + Federal Register | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-gov-procurement) |
 
-### Individual & Cross-Venue Official-API Tools (44 Live Endpoints, `$0.008–$0.025`)
-- **Finance, Crypto, Perps & Prediction Markets**: `crypto-global-dominance` (CoinGecko Global Dominance + ETH Blockscout Gas), `crypto-market-regime` (Fear & Greed + BTC Mempool + Hyperliquid OI/Funding + TVL), `perp-funding-arbitrage` (Hyperliquid vs dYdX v4), `defi-protocol-hacks`, `hyperliquid-funding`, `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
+### Individual & Cross-Venue Official-API Tools (48 Live Endpoints, `$0.008–$0.025`)
+- **Finance, Crypto, Perps & Prediction Markets**: `bitcoin-mempool-network` (Mempool.space Fees + Difficulty + Blocks), `crypto-global-dominance` (CoinGecko Global Dominance + ETH Blockscout Gas), `crypto-market-regime` (Fear & Greed + BTC Mempool + Hyperliquid OI/Funding + TVL), `perp-funding-arbitrage` (Hyperliquid vs dYdX v4), `defi-protocol-hacks`, `hyperliquid-funding`, `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
 - **Security, Smart Contracts & Compliance**: `github-security-advisories` (Official GitHub Reviewed GHSA/CVE/CVSS), `domain-whois-rdap` (IANA RDAP Domain Age + Registrar + Phishing Risk), `solana-token-audit` (RugCheck + DexScreener), `smart-contract-verification` (Sourcify v2 + GoPlus + DexScreener), `nvd-cve-intel` (NIST NVD v2.0 + CISA KEV), `token-security-audit` (GoPlus + Honeypot.is), `domain-security-dns` (Cloudflare SPF/DMARC), `cisa-kev`, `osv-vulns`, `openfda-recalls`, `nhtsa-recalls`
-- **B2B, GovTech & Healthcare**: `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
-- **Developer Supply-Chain & AI Research**: `npm-package-security` (npmjs + deps.dev + OSV.dev), `go-module-security` (proxy.golang.org + deps.dev + OSV.dev), `rust-crate-security` (Crates.io + deps.dev + OSV.dev), `pypi-package-security` (deps.dev + OSV.dev + PyPI), `github-repo-health` (deps.dev + Atom + OSV.dev), `huggingface-ai-radar` (HF Trending Models + Daily Papers), `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
+- **B2B, GovTech, Knowledge Graph & Healthcare**: `wikidata-entity-lookup` (Wikidata Q-ID Entity Graph), `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
+- **Developer Supply-Chain, Signals & AI Research**: `hackernews-trending-tech` (Algolia HN Front Page / Show HN), `stackexchange-dev-intel` (StackOverflow Hot Engineering Q&A), `npm-package-security` (npmjs + deps.dev + OSV.dev), `go-module-security` (proxy.golang.org + deps.dev + OSV.dev), `rust-crate-security` (Crates.io + deps.dev + OSV.dev), `pypi-package-security` (deps.dev + OSV.dev + PyPI), `github-repo-health` (deps.dev + Atom + OSV.dev), `huggingface-ai-radar` (HF Trending Models + Daily Papers), `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
 
 ---
 
@@ -148,10 +150,11 @@ MIT
 Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-hour build?
 
 ### Direct Zero-Fee Base x402 Shop (`$19 USDC` — Instant Download)
-- **Browse All 3 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
+- **Browse All 4 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
 - `GET /shop/buy/telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC`)
 - `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
 - `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
+- `GET /shop/buy/rdap-ghsa-kit` — Domain Phishing-Age (RDAP/DMARC) + GitHub GHSA SecOps Auditor Kit (`$19 USDC`)
 
 ### Credit-Card / Contra Storefront (`$29` Starter Kits & `$49–$180` 48h Custom Builds)
 - **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
