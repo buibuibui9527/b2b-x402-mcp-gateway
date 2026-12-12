@@ -121,7 +121,18 @@ const ROTATION = [
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const ev = (it.title || "Active global events").slice(0, 64);
-      return `Live NASA EONET + USGS seismic + Open-Meteo risk monitor: tracking "${ev}".\n\n${count} zero-key APIs + 20 MCP skills live.\n\nDeploy the turnkey Node.js Risk Monitor Kit ($19 USDC direct):`;
+      return `Live NASA EONET + USGS seismic + Open-Meteo risk monitor: tracking "${ev}".\n\n${count} zero-key APIs + 22 MCP skills live.\n\nDeploy the turnkey Node.js Risk Monitor Kit ($19 USDC direct):`;
+    },
+  },
+  {
+    slug: "evm-l2-gas-oracle",
+    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
+    ctaLabel: "Multi-Chain EVM L2 Gas, IMF Macro & RIPE RPKI Ops Kit ($19 USDC · 0% Fee)",
+    format: (d, count) => {
+      const it = (d.items || [])[0] || {};
+      const ch = it.name || "Optimism/Base";
+      const gwei = it.gasPriceGwei ?? "live";
+      return `Live EVM L2 Gas Oracle: cheapest right now is ${ch} (${gwei} gwei) + official IMF macro forecasts & RIPE BGP/RPKI hijack guard.\n\n${count} APIs + 8 Starter Kits ($19 USDC direct):`;
     },
   },
 ];
