@@ -24,12 +24,12 @@ const ROTATION = [
   },
   {
     slug: "solana-token-audit",
-    ctaUrl: "https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents",
-    ctaLabel: "Custom MCP Server ($180)",
+    ctaUrl: "https://contra.com/products/7TrvMeur-multi-chain-rug-pull-and-hyperliquid-funding-scanner-kit",
+    ctaLabel: "Multi-Chain Rug-Pull & Funding Scanner Kit ($29)",
     format: (d, count) => {
       const score = d.riskScore ?? d.score ?? "live";
       const level = d.riskLevel ?? "audited";
-      return `Zero-key Solana token risk audit: live RugCheck + DexScreener liquidity scoring (${score}/100 ${level}) in <300ms.\n\n${count} official & Web3 endpoints live via one MCP server.\n\nNeed a custom MCP server for Claude/Cursor? $180 fixed (48h):`;
+      return `Zero-key Solana + EVM rug-pull audit: live RugCheck + GoPlus + DexScreener scoring (${score}/100 ${level}) in <300ms.\n\n${count} live APIs via MCP & PayAPI.\n\nGrab the full zero-API-key Multi-Chain Scanner + Hyperliquid APR Kit ($29):`;
     },
   },
   {
