@@ -104,6 +104,16 @@ const ROTATION = [
       return `Live crypto dominance pulse: BTC ${btc}% (${regime}) + real-time BTC mempool fees & Hyperliquid funding APR.\n\n${count} zero-key APIs live.\n\nSelf-host the full Macro Desk Kit ($19 USDC direct):`;
     },
   },
+  {
+    slug: "dockerhub-image-intel",
+    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
+    ctaLabel: "Polyglot 8-Language Supply-Chain & Docker CVE Kit ($19 USDC · 0% Fee)",
+    format: (d, count) => {
+      const it = (d.items || [])[0] || {};
+      const img = it.image || "library/nginx";
+      return `Zero-key DevSecOps audit: ${img} freshness + live CVE checks across all 8 languages (npm/PyPI/Rust/Go/Ruby/Maven/NuGet/PHP).\n\n${count} APIs + 16 MCP skills live.\n\nGrab all 6 Starter Kits ($19 USDC direct):`;
+    },
+  },
 ];
 
 async function postBluesky(text, linkUrl, linkTitle, linkDesc) {

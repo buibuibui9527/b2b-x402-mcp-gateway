@@ -154,12 +154,13 @@ MIT
 Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-hour build?
 
 ### Direct Zero-Fee Base x402 Shop (`$19 USDC` — Instant Download)
-- **Browse All 5 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
+- **Browse All 6 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
 - `GET /shop/buy/telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC`)
 - `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
 - `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
 - `GET /shop/buy/rdap-ghsa-kit` — Domain Phishing-Age (RDAP/DMARC) + GitHub GHSA SecOps Auditor Kit (`$19 USDC`)
 - `GET /shop/buy/btc-macro-desk-kit` — Bitcoin Mempool + Crypto Global Dominance & Hyperliquid Macro Desk Kit (`$19 USDC`)
+- `GET /shop/buy/polyglot-cve-kit` — Polyglot 8-Language Supply-Chain & Docker Hub CVE Auditor Kit (`$19 USDC`)
 
 ### Credit-Card / Contra Storefront (`$29` Starter Kits & `$49–$180` 48h Custom Builds)
 - **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
