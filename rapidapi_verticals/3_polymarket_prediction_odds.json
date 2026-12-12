@@ -1,0 +1,187 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Polymarket Live Prediction Markets & Event Odds API",
+    "version": "2.6.0",
+    "description": "Real-time Polymarket prediction market probabilities, 24h volume, liquidity depth, and crypto consensus trend signals with zero upstream API keys."
+  },
+  "servers": [
+    {
+      "url": "https://b2b-x402-gateway.lushha21.workers.dev"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_check",
+        "summary": "Gateway Health Check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway healthy"
+          }
+        }
+      }
+    },
+    "/v1/polymarket-markets": {
+      "get": {
+        "operationId": "polymarket_markets",
+        "summary": "Polymarket Live Prediction Markets & Implied Odds API",
+        "description": "Real-time Polymarket prediction market questions, implied outcome probabilities, 24h trading volumes, liquidity, and event URLs ranked by volume.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max active markets ranked by 24h volume (1-50)",
+            "schema": {
+              "type": "string",
+              "default": "20"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Optional keyword filter (e.g. Fed, Bitcoin, AI)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Optional tag slug (e.g. crypto, politics)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "minVolume24h",
+            "in": "query",
+            "required": false,
+            "description": "Minimum 24h volume in USD",
+            "schema": {
+              "type": "string",
+              "default": "0"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/coingecko-trending": {
+      "get": {
+        "operationId": "coingecko_trending",
+        "summary": "CoinGecko Live Trending Crypto Coins & Market Momentum API",
+        "description": "Real-time CoinGecko trending cryptocurrencies ranked by global search momentum with symbol, market cap rank, USD price, 24h % change, 24h volume, and CoinGecko URLs for crypto trading & research agents.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max trending coins to return (1-20)",
+            "schema": {
+              "type": "string",
+              "default": "15"
+            }
+          },
+          {
+            "name": "maxMarketCapRank",
+            "in": "query",
+            "required": false,
+            "description": "Optional max market cap rank filter (e.g. 500)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    }
+  }
+}

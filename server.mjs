@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency MCP stdio proxy for the live 39-in-1 B2B, DeFi & Security Official-API Gateway.
+ * Zero-dependency MCP stdio proxy for the live 53-in-1 B2B, DeFi & Security Official-API Gateway.
  * Forwards tools/list and tools/call directly to https://b2b-x402-gateway.lushha21.workers.dev/mcp
  * with zero API keys or account setup required.
  */
@@ -30,7 +30,7 @@ async function handleRequest(req) {
         capabilities: { tools: {} },
         serverInfo: {
           name: "b2b-x402-gateway",
-          version: "2.6.0",
+          version: "3.1.0",
         },
       },
     });
@@ -46,7 +46,7 @@ async function handleRequest(req) {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "User-Agent": "b2b-x402-mcp-stdio/2.5.0",
+          "User-Agent": "b2b-x402-mcp-stdio/3.1.0",
         },
         body: JSON.stringify(req),
       });

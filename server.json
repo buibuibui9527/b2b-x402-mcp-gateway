@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.buibuibui9527/b2b-x402-mcp-gateway",
+  "title": "B2B, DeFi & Security Intelligence Gateway (53-in-1 Official APIs + x402)",
+  "description": "53 zero-key official B2B, DeFi, Exploits, NVD CVE, Solana & EVM Rug Auditors, npm/PyPI/Rust/Go/GitHub Supply-Chain, Crypto Market Regime, Hugging Face AI Radar, Perp Arb, Polymarket & SEC APIs via MCP & x402 Base USDC.",
+  "version": "3.1.0",
+  "websiteUrl": "https://b2b-x402-gateway.lushha21.workers.dev/",
+  "repository": {
+    "url": "https://github.com/buibuibui9527/b2b-x402-mcp-gateway",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://b2b-x402-gateway.lushha21.workers.dev/mcp"
+    }
+  ]
+}

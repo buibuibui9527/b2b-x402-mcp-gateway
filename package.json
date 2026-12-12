@@ -1,7 +1,7 @@
 {
   "name": "b2b-x402-mcp-gateway",
-  "version": "2.6.0",
-  "description": "39-in-1 Zero-Key Official B2B, DeFi, Hyperliquid Funding, Rug-Pull Scanner & Security MCP Server + Agent Skills (x402 Base USDC + RapidAPI)",
+  "version": "3.1.0",
+  "description": "53-in-1 Zero-Key Official B2B, DeFi, Exploits, Solana & EVM Rug Auditors, npm/PyPI/Rust/Go/GitHub Supply-Chain Scanners, Crypto Market Regime, Hugging Face AI Radar, NVD CVE, Perp Funding Arbitrage MCP Server + Agent Skills (x402 Base USDC + RapidAPI)",
   "type": "module",
   "main": "server.mjs",
   "bin": {

@@ -1,0 +1,437 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CISA Zero-Day KEV, OSV CVE & Domain DMARC Security API",
+    "version": "2.6.0",
+    "description": "Live CISA Known Exploited Vulnerabilities, Google OSV.dev open-source supply-chain CVEs, Cloudflare DNS/SPF/DMARC email security grading, and 4-source cyber compliance reports."
+  },
+  "servers": [
+    {
+      "url": "https://b2b-x402-gateway.lushha21.workers.dev"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_check",
+        "summary": "Gateway Health Check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway healthy"
+          }
+        }
+      }
+    },
+    "/v1/cisa-kev": {
+      "get": {
+        "operationId": "cisa_kev",
+        "summary": "CISA KEV Actively Exploited Vulnerabilities (CVE) API",
+        "description": "Live CISA Known Exploited Vulnerabilities catalog with CVE IDs, vendors, products, ransomware flags, due dates, and NVD links.",
+        "tags": [
+          "Security"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max CVEs (1-100)",
+            "schema": {
+              "type": "string",
+              "default": "25"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Days back (0=all)",
+            "schema": {
+              "type": "string",
+              "default": "180"
+            }
+          },
+          {
+            "name": "vendorFilter",
+            "in": "query",
+            "required": false,
+            "description": "Vendor/product substring filter",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "onlyRansomware",
+            "in": "query",
+            "required": false,
+            "description": "Only known ransomware CVEs (true/false)",
+            "schema": {
+              "type": "string",
+              "default": "false"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/osv-vulns": {
+      "get": {
+        "operationId": "osv_vulns",
+        "summary": "OSV.dev Open-Source Package Vulnerabilities API",
+        "description": "Real-time supply-chain vulnerability advisories from Google OSV.dev across npm, PyPI, Go, Cargo, and Maven packages with CVE aliases and CVSS scores.",
+        "tags": [
+          "Security"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "packageName",
+            "in": "query",
+            "required": false,
+            "description": "Package name (e.g. lodash, requests, next)",
+            "schema": {
+              "type": "string",
+              "default": "lodash"
+            }
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "description": "Ecosystem (npm, PyPI, Go, crates.io, Maven)",
+            "schema": {
+              "type": "string",
+              "default": "npm"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "description": "Optional exact package version",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max vulnerabilities (1-50)",
+            "schema": {
+              "type": "string",
+              "default": "20"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/domain-security-dns": {
+      "get": {
+        "operationId": "domain_security_dns",
+        "summary": "Domain DNS, Email Security (SPF/DMARC/MX) & Infrastructure Audit API",
+        "description": "Live domain infrastructure & phishing-defense audit via Cloudflare DoH: IPv4 A records, MX mail hosts, SPF & DMARC policy enforcement grade (A-D), and 0-100 email security score for B2B KYB & SecOps agents.",
+        "tags": [
+          "Security"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Target domain name (e.g. github.com, stripe.com, coinbase.com)",
+            "schema": {
+              "type": "string",
+              "default": "github.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/bundle-cyber-risk": {
+      "get": {
+        "operationId": "bundle_cyber_risk",
+        "summary": "Enterprise Cyber Risk Bundle (CISA KEV + OSV.dev + SEC 8-K Cyber) API",
+        "description": "Composite threat intelligence bundle merging CISA actively exploited CVEs, Google OSV.dev supply-chain advisories, and SEC Form 8-K material cybersecurity disclosures in one call.",
+        "tags": [
+          "Security"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "itemsPerSource",
+            "in": "query",
+            "required": false,
+            "description": "Max items per upstream source (1-15)",
+            "schema": {
+              "type": "string",
+              "default": "5"
+            }
+          },
+          {
+            "name": "packageName",
+            "in": "query",
+            "required": false,
+            "description": "Optional package to check on OSV.dev (default lodash)",
+            "schema": {
+              "type": "string",
+              "default": "lodash"
+            }
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "description": "OSV ecosystem (npm, PyPI, Go, crates.io)",
+            "schema": {
+              "type": "string",
+              "default": "npm"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/report-cyber-compliance": {
+      "get": {
+        "operationId": "report_cyber_compliance",
+        "summary": "Enterprise Cyber Threat & Regulatory Compliance Report (4 Official Sources) API",
+        "description": "Executive AppSec & RegTech briefing combining CISA KEV active exploits, Google OSV.dev supply-chain CVEs, SEC Form 8-K disclosures, and US Federal Register rules in one call.",
+        "tags": [
+          "Security"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "vendor",
+            "in": "query",
+            "required": false,
+            "description": "Vendor or product substring (e.g. Microsoft, Apache, Cisco)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "packageName",
+            "in": "query",
+            "required": false,
+            "description": "Open-source package for OSV.dev check (default lodash)",
+            "schema": {
+              "type": "string",
+              "default": "lodash"
+            }
+          },
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": false,
+            "description": "OSV ecosystem (npm, PyPI, Go, crates.io)",
+            "schema": {
+              "type": "string",
+              "default": "npm"
+            }
+          },
+          {
+            "name": "itemsPerSource",
+            "in": "query",
+            "required": false,
+            "description": "Max records per source (1-15)",
+            "schema": {
+              "type": "string",
+              "default": "6"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    }
+  }
+}

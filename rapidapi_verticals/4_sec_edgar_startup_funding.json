@@ -1,0 +1,407 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SEC EDGAR Form D Startup Funding & 8-K M&A API",
+    "version": "2.6.0",
+    "description": "Live US SEC Form D private startup fundraising, Form 8-K corporate events, GLEIF LEI corporate identities, VC Deal Flow bundle, and 6-source 360-degree company due diligence."
+  },
+  "servers": [
+    {
+      "url": "https://b2b-x402-gateway.lushha21.workers.dev"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_check",
+        "summary": "Gateway Health Check",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Gateway healthy"
+          }
+        }
+      }
+    },
+    "/v1/sec-form-d": {
+      "get": {
+        "operationId": "sec_form_d",
+        "summary": "SEC EDGAR Form D Startup Funding & Executives API",
+        "description": "Live US private placement Form D filings with startup names, funding amounts, executives, phone numbers, and XML links.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max filings to return (1-25)",
+            "schema": {
+              "type": "string",
+              "default": "10"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days (1-60)",
+            "schema": {
+              "type": "string",
+              "default": "7"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/sec-8k": {
+      "get": {
+        "operationId": "sec_8k",
+        "summary": "SEC EDGAR Form 8-K Corporate Events & M&A API",
+        "description": "Real-time US public company Form 8-K filings decoded by item codes (M&A, CEO changes, cyber incidents, earnings, layoffs).",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max filings (1-50)",
+            "schema": {
+              "type": "string",
+              "default": "25"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Days back (1-60)",
+            "schema": {
+              "type": "string",
+              "default": "5"
+            }
+          },
+          {
+            "name": "itemCode",
+            "in": "query",
+            "required": false,
+            "description": "SEC Item code (e.g. 1.05, 2.01, 5.02)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "description": "Optional search keyword",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/gleif-lei": {
+      "get": {
+        "operationId": "gleif_lei",
+        "summary": "GLEIF Global Legal Entity (LEI) & KYB Registry API",
+        "description": "Verified global corporate entity records from GLEIF LEI v1 API with legal names, jurisdictions, HQ addresses, renewal dates, and BIC codes.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "maxItems",
+            "in": "query",
+            "required": false,
+            "description": "Max entities (1-50)",
+            "schema": {
+              "type": "string",
+              "default": "20"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Legal name filter (e.g. Stripe, Apple)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "description": "ISO 2-letter jurisdiction (e.g. US, GB, DE)",
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/bundle-vc-deal-flow": {
+      "get": {
+        "operationId": "bundle_vc_deal_flow",
+        "summary": "VC Deal Flow Intelligence Bundle (SEC Form D + GitHub Breakout + HN Hiring) API",
+        "description": "High-value composite intelligence pack combining live SEC Form D startup fundings, fast-growing GitHub open-source startups, and Hacker News hiring signals in one x402 call.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "itemsPerSource",
+            "in": "query",
+            "required": false,
+            "description": "Max items per upstream source (1-15)",
+            "schema": {
+              "type": "string",
+              "default": "5"
+            }
+          },
+          {
+            "name": "daysBack",
+            "in": "query",
+            "required": false,
+            "description": "Lookback window in days for SEC/GitHub (1-30)",
+            "schema": {
+              "type": "string",
+              "default": "14"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    },
+    "/v1/report-company-360": {
+      "get": {
+        "operationId": "report_company_360",
+        "summary": "360° Company Due Diligence Intelligence Report (6 Official Sources) API",
+        "description": "Deep corporate due-diligence briefing querying 6 authoritative registries in parallel (GLEIF LEI, SEC Form D, SEC 8-K, GitHub Breakout, npm Packages, HN Hiring) with unified summary metrics.",
+        "tags": [
+          "Finance"
+        ],
+        "x-x402-pay-to": "0xc1Ced5060D3E427AAb6ECBfF4723D3AD32560F8D",
+        "parameters": [
+          {
+            "name": "company",
+            "in": "query",
+            "required": false,
+            "description": "Target company or brand name (e.g. Stripe, OpenAI, Nvidia)",
+            "schema": {
+              "type": "string",
+              "default": "Stripe"
+            }
+          },
+          {
+            "name": "itemsPerSource",
+            "in": "query",
+            "required": false,
+            "description": "Max records per upstream source (1-10)",
+            "schema": {
+              "type": "string",
+              "default": "5"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured B2B JSON dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "elapsedMs": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "count",
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base Mainnet USDC)"
+          }
+        }
+      }
+    }
+  }
+}
