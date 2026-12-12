@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/**
+ * 24/7 Zero-Cost Cloud Autoposter (Runs on GitHub Actions even when local PC is OFF!)
+ * Fetches real live preview data from our 53+ endpoint Cloudflare Gateway,
+ * pairs it with the matching Contra ($150/$180) + RapidAPI + Telegram Bot CTA,
+ * and posts cleanly to Bluesky via official AT Protocol API.
+ */
+
+const GATEWAY = (process.env.GATEWAY_URL || "https://b2b-x402-gateway.lushha21.workers.dev").replace(/\/+$/, "");
+const BSKY_HANDLE = (process.env.BSKY_HANDLE || "").trim();
+const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || "").trim();
+
+const ROTATION = [
+  {
+    slug: "hyperliquid-funding",
+    ctaUrl: "https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot",
+    ctaLabel: "Custom DeFi Alert Bot ($150)",
+    format: (d, count) => {
+      const top = (d.topExtremeFunding || d.items || [])[0];
+      const coin = top?.coin || top?.symbol || "perps";
+      const apr = top?.annualizedPct ?? top?.fundingAnnualizedPct ?? "live";
+      return `Live Hyperliquid funding radar: ${coin} at ${apr}% APR.\n\nQuery ${count} zero-key DeFi, Security & B2B APIs via MCP or @b2b_x402_alpha_bot.\n\nNeed a custom alert bot in 48h? $150 fixed on Contra (0% fee):`;
+    },
+  },
+  {
+    slug: "solana-token-audit",
+    ctaUrl: "https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents",
+    ctaLabel: "Custom MCP Server ($180)",
+    format: (d, count) => {
+      const score = d.riskScore ?? d.score ?? "live";
+      const level = d.riskLevel ?? "audited";
+      return `Zero-key Solana token risk audit: live RugCheck + DexScreener liquidity scoring (${score}/100 ${level}) in <300ms.\n\n${count} official & Web3 endpoints live via one MCP server.\n\nNeed a custom MCP server for Claude/Cursor? $180 fixed (48h):`;
+    },
+  },
+  {
+    slug: "pypi-package-security",
+    ctaUrl: "https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper",
+    ctaLabel: "Custom Serverless API ($150)",
+    format: (d, count) => {
+      const pkg = d.package || "langchain";
+      const cves = d.vulnerabilityCount ?? d.cveCount ?? "live";
+      return `Python AI supply-chain check: ${pkg} scanned across deps.dev + OSV.dev + PyPI (${cves} advisories tracked).\n\n${count} zero-key security & B2B endpoints live on Cloudflare Workers.\n\nNeed a resilient JSON API built in 48h? $150 fixed on Contra:`;
+    },
+  },
+  {
+    slug: "crypto-market-regime",
+    ctaUrl: "https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot",
+    ctaLabel: "Custom Signal Bot ($150)",
+    format: (d, count) => {
+      const regime = d.regime || d.marketRegime || "Live";
+      const fg = d.fearGreed?.value ?? d.fearGreedIndex ?? "live";
+      return `Crypto macro regime snapshot: ${regime} (Fear & Greed: ${fg}) combining BTC mempool fees, Hyperliquid OI & DeFiLlama TVL.\n\n${count} zero-key APIs live via MCP + PayAPI + RapidAPI.\n\nCustom Telegram alert bot ($150 · 48h):`;
+    },
+  },
+];
+
+async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
+  const sessRes = await fetch("https://bsky.social/xrpc/com.atproto.server.createSession", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ identifier: BSKY_HANDLE, password: BSKY_APP_PASSWORD }),
+  });
+  const sess = await sessRes.json();
+  if (!sessRes.ok || !sess.accessJwt) throw new Error(`Bluesky auth failed: ${JSON.stringify(sess)}`);
+
+  const record = {
+    $type: "app.bsky.feed.post",
+    text: text.slice(0, 295),
+    createdAt: new Date().toISOString(),
+    embed: {
+      $type: "app.bsky.embed.external",
+      external: { uri: linkUrl, title: linkTitle, description: linkDesc },
+    },
+  };
+
+  const postRes = await fetch("https://bsky.social/xrpc/com.atproto.repo.createRecord", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${sess.accessJwt}` },
+    body: JSON.stringify({ repo: sess.did, collection: "app.bsky.feed.post", record }),
+  });
+  const postData = await postRes.json();
+  if (!postRes.ok) throw new Error(`Bluesky post failed: ${JSON.stringify(postData)}`);
+  return postData;
+}
+
+async function main() {
+  // 1. Live gateway health & endpoint count
+  const health = await fetch(`${GATEWAY}/health`).then((r) => r.json());
+  const count = health.paidEndpoints || health.endpoints || 53;
+  console.log("Gateway health OK:", { ok: health.ok, count });
+
+  // 2. Deterministic slot selection based on UTC day + hour (2 unique angles/day)
+  const now = new Date();
+  const slotIndex = (now.getUTCDate() * 2 + (now.getUTCHours() >= 12 ? 1 : 0)) % ROTATION.length;
+  const pick = ROTATION[slotIndex];
+
+  const preview = await fetch(`${GATEWAY}/preview/${pick.slug}`).then((r) => r.json());
+  const text = pick.format(preview, count);
+  console.log("Prepared post:", { slug: pick.slug, length: text.length, text });
+
+  if (!BSKY_HANDLE || !BSKY_APP_PASSWORD) {
+    console.log("BSKY_HANDLE / BSKY_APP_PASSWORD not set — dry-run complete (add secrets in GitHub Repo Settings -> Secrets -> Actions).");
+    return;
+  }
+
+  const res = await postBluesky(
+    text,
+    pick.ctaUrl,
+    pick.ctaLabel,
+    `${count} live zero-key B2B, DeFi & Security APIs + custom Cloudflare Worker / MCP builds delivered in 48h.`
+  );
+  console.log("Published to Bluesky:", res.uri);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,0 +1,26 @@
+name: 24/7 Cloud Social Autopost & Gateway Health Monitor
+
+on:
+  schedule:
+    # 04:00 UTC (12:00 Asia/Taipei) & 14:00 UTC (22:00 Asia/Taipei US/EU prime time)
+    - cron: "0 4,14 * * *"
+  workflow_dispatch:
+
+jobs:
+  cloud-autopost:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Cloud Health Check & Bluesky Data-First Post
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          GATEWAY_URL: "https://b2b-x402-gateway.lushha21.workers.dev"
+        run: node scripts/cloud_autopost.mjs
