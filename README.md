@@ -153,10 +153,11 @@ Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-h
 - `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
 - `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
 
-### Credit-Card / Contra Storefront (`$29` Starter Kits & `$150–$180` 48h Custom Builds)
+### Credit-Card / Contra Storefront (`$29` Starter Kits & `$49–$180` 48h Custom Builds)
 - **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
 - **`$29` Starter Kit #2**: [Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit](https://contra.com/products/7TrvMeur-multi-chain-rug-pull-and-hyperliquid-funding-scanner-kit)
 - **`$29` Starter Kit #3**: [SEC Form D Funding + CISA Zero-Day Compliance Monitor Kit](https://contra.com/products/VibmkGrW-sec-form-d-funding-cisa-zero-day-compliance-monitor-kit)
+- **`$49` Priority Custom Endpoint (48h)**: [Add Your Public API or Data Source to MCP & API Gateway](https://contra.com/s/UUbqrsEY-add-your-public-api-or-data-source-to-mcp-and-api-gateway-48h)
 - **`$180` Custom Build (48h)**: [Custom MCP Server for Claude, Cursor & AI Agents](https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents)
 - **`$150` Custom Build (48h)**: [Serverless Crypto, DeFi or Business Alert Telegram Bot](https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot)
 - **`$150` Custom Build (48h)**: [Serverless REST API or Multi-Source Web Scraper](https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper)

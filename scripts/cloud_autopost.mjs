@@ -72,6 +72,16 @@ const ROTATION = [
       return `Crypto macro regime snapshot: ${regime} (Fear & Greed: ${fg}) combining BTC mempool fees, Hyperliquid OI & DeFiLlama TVL.\n\n${count} zero-key APIs live via MCP + PayAPI + 6 RapidAPI hubs.\n\nCustom Telegram alert bot ($150 · 48h):`;
     },
   },
+  {
+    slug: "github-repo-health",
+    ctaUrl: "https://contra.com/s/UUbqrsEY-add-your-public-api-or-data-source-to-mcp-and-api-gateway-48h",
+    ctaLabel: "Add Your Public API or Data Source to MCP & x402 Gateway ($49 · 48h)",
+    format: (d, count) => {
+      const repo = d.repo || d.repository || "open-source repos";
+      const score = d.healthScore ?? d.score ?? "live";
+      return `Live supply-chain check: ${repo} scored ${score} via deps.dev + OSV.dev.\n\nWant your own public API or dataset wrapped into a live MCP tool + REST endpoint in 48h for $49 flat?`;
+    },
+  },
 ];
 
 async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
