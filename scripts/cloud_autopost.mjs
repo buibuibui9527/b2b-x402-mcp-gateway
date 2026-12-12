@@ -13,13 +13,13 @@ const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || "").trim();
 const ROTATION = [
   {
     slug: "hyperliquid-funding",
-    ctaUrl: "https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot",
-    ctaLabel: "Custom DeFi Alert Bot ($150)",
+    ctaUrl: "https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit",
+    ctaLabel: "Zero-VPS Telegram Bot + MCP Starter Kit ($29)",
     format: (d, count) => {
       const top = (d.topExtremeFunding || d.items || [])[0];
       const coin = top?.coin || top?.symbol || "perps";
       const apr = top?.annualizedPct ?? top?.fundingAnnualizedPct ?? "live";
-      return `Live Hyperliquid funding radar: ${coin} at ${apr}% APR.\n\nQuery ${count} zero-key DeFi, Security & B2B APIs via MCP or @b2b_x402_alpha_bot.\n\nNeed a custom alert bot in 48h? $150 fixed on Contra (0% fee):`;
+      return `Live Hyperliquid funding radar: ${coin} at ${apr}% APR.\n\nQuery ${count} zero-key DeFi & B2B APIs via @b2b_x402_alpha_bot.\n\nDeploy your own Zero-VPS Telegram Bot + MCP Server in 5 min ($29 Starter Kit):`;
     },
   },
   {
