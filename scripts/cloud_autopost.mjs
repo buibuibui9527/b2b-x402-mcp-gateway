@@ -34,12 +34,12 @@ const ROTATION = [
   },
   {
     slug: "pypi-package-security",
-    ctaUrl: "https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper",
-    ctaLabel: "Custom Serverless API ($150)",
+    ctaUrl: "https://contra.com/products/VibmkGrW-sec-form-d-funding-cisa-zero-day-compliance-monitor-kit",
+    ctaLabel: "SEC Form D + CISA Zero-Day Monitor Kit ($29)",
     format: (d, count) => {
       const pkg = d.package || "langchain";
       const cves = d.vulnerabilityCount ?? d.cveCount ?? "live";
-      return `Python AI supply-chain check: ${pkg} scanned across deps.dev + OSV.dev + PyPI (${cves} advisories tracked).\n\n${count} zero-key security & B2B endpoints live on Cloudflare Workers.\n\nNeed a resilient JSON API built in 48h? $150 fixed on Contra:`;
+      return `B2B SecOps check: ${pkg} scanned via deps.dev + OSV.dev (${cves} advisories tracked) + live CISA zero-days & SEC Form D.\n\n${count} zero-key APIs live.\n\nGet our zero-API-key SEC Form D + CISA + DMARC Monitor Kit ($29):`;
     },
   },
   {
