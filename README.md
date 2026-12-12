@@ -1,11 +1,11 @@
-# B2B, DeFi & Security Intelligence MCP Server (72-in-1 Official APIs + 16 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
+# B2B, DeFi & Security Intelligence MCP Server (76-in-1 Official APIs + 18 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
 [![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
 [![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
 [![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-32%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(72%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(76%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
 
 > **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
@@ -13,9 +13,11 @@
 
 ---
 
-## Ready-to-Install AI Agent Skills (16 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
+## Ready-to-Install AI Agent Skills (18 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
 
 Install our free agent workflow skills directly from this repo:
+- **[`skills/global-disaster-climate-risk-oracle/SKILL.md`](./skills/global-disaster-climate-risk-oracle/SKILL.md)** — NASA EONET wildfires/storms/volcanoes + USGS earthquakes + NOAA alerts + Open-Meteo 3-day forecasts
+- **[`skills/aerospace-frontier-tech-radar/SKILL.md`](./skills/aerospace-frontier-tech-radar/SKILL.md)** — Spaceflight/aerospace launches + arXiv AI + HF models + Elixir/Dart/10-language packages + SEC Form D
 - **[`skills/polyglot-8lang-supply-chain-auditor/SKILL.md`](./skills/polyglot-8lang-supply-chain-auditor/SKILL.md)** — 8-language supply-chain CVE auditing (npm/PyPI/Rust/Go/Ruby/Maven/NuGet/PHP) + Docker Hub + GHSA + IP/ASN
 - **[`skills/biotech-pharma-clinical-intel/SKILL.md`](./skills/biotech-pharma-clinical-intel/SKILL.md)** — NIH PubChem SMILES/properties + NIH PubMed literature + ClinicalTrials.gov + OpenFDA recalls
 - **[`skills/dev-trend-hn-stackoverflow-radar/SKILL.md`](./skills/dev-trend-hn-stackoverflow-radar/SKILL.md)** — Hacker News front-page / Show HN + StackOverflow pain points + GitHub breakouts + HF AI radar
@@ -92,7 +94,7 @@ Install our free agent workflow skills directly from this repo:
 
 ---
 
-## Full Value Ladder (72 Live Endpoints)
+## Full Value Ladder (76 Live Endpoints)
 
 ### Self-Serve Prepaid API Key Passes (x402 One-Click Key Vending)
 | Tool / Slug | Credits Included | x402 Price (Base USDC) | Usage |
@@ -118,11 +120,11 @@ Install our free agent workflow skills directly from this repo:
 | `bundle-defi-macro` | DeFiLlama Chains + Stablecoins + DexScreener | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-defi-macro) |
 | `bundle-gov-procurement` | EU TED Tenders + World Bank + Federal Register | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-gov-procurement) |
 
-### Individual & Cross-Venue Official-API Tools (60 Live Endpoints, `$0.008–$0.025`)
+### Individual & Cross-Venue Official-API Tools (64 Live Endpoints, `$0.008–$0.025`)
 - **Finance, Macro, FX, Crypto, Perps & Prediction Markets**: `worldbank-macro-indicators` (World Bank GDP/CPI/Unemployment), `frankfurter-fx-rates` (Official ECB 30+ Currency FX & Converter), `bitcoin-mempool-network` (Mempool.space Fees + Difficulty + Blocks), `crypto-global-dominance` (CoinGecko Global Dominance + ETH Blockscout Gas), `crypto-market-regime` (Fear & Greed + BTC Mempool + Hyperliquid OI/Funding + TVL), `perp-funding-arbitrage` (Hyperliquid vs dYdX v4), `defi-protocol-hacks`, `hyperliquid-funding`, `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
 - **Security, Network Intel, Smart Contracts & Compliance**: `ip-asn-geolocation` (IP/ASN/ISP Cloud Infra Security Intel), `github-security-advisories` (Official GitHub Reviewed GHSA/CVE/CVSS), `domain-whois-rdap` (IANA RDAP Domain Age + Registrar + Phishing Risk), `solana-token-audit` (RugCheck + DexScreener), `smart-contract-verification` (Sourcify v2 + GoPlus + DexScreener), `nvd-cve-intel` (NIST NVD v2.0 + CISA KEV), `token-security-audit` (GoPlus + Honeypot.is), `domain-security-dns` (Cloudflare SPF/DMARC), `cisa-kev`, `osv-vulns`, `openfda-recalls`, `nhtsa-recalls`
-- **B2B, GovTech, Life Sciences, Weather & Seismic Risk**: `pubchem-compound-intel` (NIH PubChem SMILES/Properties), `pubmed-biomedical-intel` (NIH PubMed Papers), `usgs-earthquake-seismic` (USGS Live Global Earthquakes), `openmeteo-weather-forecast` (Global Live Weather & 3-Day Severe Risk Oracle), `wikidata-entity-lookup` (Wikidata Q-ID Entity Graph), `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
-- **8-Language Supply-Chain, Containers, Dev Signals & AI Research**: `dockerhub-image-intel` (Docker Hub Pulls/Tags/Arch), `nuget-package-security` (.NET NuGet + deps.dev + OSV.dev), `packagist-php-security` (PHP Packagist + OSV.dev), `rubygems-package-security` (RubyGems + OSV.dev), `maven-artifact-security` (Java Maven + deps.dev + OSV.dev), `hackernews-trending-tech` (Algolia HN Front Page / Show HN), `stackexchange-dev-intel` (Engineering Q&A & Tag Signals), `npm-package-security` (npmjs + deps.dev + OSV.dev), `go-module-security` (proxy.golang.org + deps.dev + OSV.dev), `rust-crate-security` (Crates.io + deps.dev + OSV.dev), `pypi-package-security` (deps.dev + OSV.dev + PyPI), `github-repo-health` (deps.dev + Atom + OSV.dev), `huggingface-ai-radar` (HF Trending Models + Daily Papers), `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
+- **B2B, GovTech, Life Sciences, Aerospace, Weather & Disasters**: `nasa-eonet-disasters` (NASA EONET Live Global Disasters), `spaceflight-aerospace-news` (Spaceflight & Launch News v4), `pubchem-compound-intel` (NIH PubChem SMILES/Properties), `pubmed-biomedical-intel` (NIH PubMed Papers), `usgs-earthquake-seismic` (USGS Live Global Earthquakes), `openmeteo-weather-forecast` (Global Live Weather & 3-Day Severe Risk Oracle), `wikidata-entity-lookup` (Wikidata Q-ID Entity Graph), `eu-ted-tenders`, `worldbank-projects`, `federal-register`, `clinical-trials`, `npi-healthcare`, `hn-hiring`, `remote-tech-jobs`, `noaa-weather-alerts`
+- **10-Language Supply-Chain, Containers, Dev Signals & AI Research**: `hexpm-elixir-security` (Elixir Hex.pm + OSV), `pubdev-dart-flutter-security` (Dart/Flutter pub.dev + OSV), `dockerhub-image-intel` (Docker Hub Pulls/Tags/Arch), `nuget-package-security` (.NET NuGet + deps.dev + OSV.dev), `packagist-php-security` (PHP Packagist + OSV.dev), `rubygems-package-security` (RubyGems + OSV.dev), `maven-artifact-security` (Java Maven + deps.dev + OSV.dev), `hackernews-trending-tech` (Algolia HN Front Page / Show HN), `stackexchange-dev-intel` (Engineering Q&A & Tag Signals), `npm-package-security` (npmjs + deps.dev + OSV.dev), `go-module-security` (proxy.golang.org + deps.dev + OSV.dev), `rust-crate-security` (Crates.io + deps.dev + OSV.dev), `pypi-package-security` (deps.dev + OSV.dev + PyPI), `github-repo-health` (deps.dev + Atom + OSV.dev), `huggingface-ai-radar` (HF Trending Models + Daily Papers), `github-breakout`, `npm-packages`, `arxiv-ai`, `crossref-works`
 
 ---
 
