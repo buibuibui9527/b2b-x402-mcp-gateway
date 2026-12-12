@@ -4,12 +4,12 @@
 [![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
 [![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
-[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-32%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
+[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-42%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
 [![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(80%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
 
 > **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
-> Query **68 live official public B2B, government, cybersecurity, 8-language supply-chain (npm/PyPI/Rust/Go/RubyGems/Maven/NuGet/Packagist), World Bank GDP/CPI macro, IP/ASN geolocation, ECB FX rates, global weather risk, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance & ETH/BTC Layer-1 mempool telemetry, Hacker News & StackOverflow dev signals, Wikidata knowledge graph, Solana & EVM smart-contract verification, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **14 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
+> Query **80 live official public B2B, government, cybersecurity, 10-language supply-chain (npm/PyPI/Rust/Go/RubyGems/Maven/NuGet/Packagist/Elixir Hex/Dart Pub), NASA EONET disasters, USGS earthquakes, OpenFDA drug safety, NIH PubChem/PubMed, Solana/BTC/ETH Layer-1 telemetry, World Bank macro, IP/ASN geolocation, ECB FX rates, global weather risk, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance, Hacker News & StackOverflow dev signals, Wikidata/Wikipedia trends, OpenLibrary ISBNs, smart-contract verification, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, `$1 / $5` Self-Serve Prepaid API Key Passes, and **7 Zero-Fee `$19 USDC` Starter Kits (`/shop`)** — via **Remote MCP**, **1-Line `npx` stdio proxy**, **20 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market (42 shelves)**, or **x402 v2 Base Mainnet USDC**.
 
 ---
 
@@ -72,7 +72,7 @@ Install our free agent workflow skills directly from this repo:
 ```
 
 ### Option 3 — Credit-Card Monthly Subscriptions across 6 Vertical RapidAPI Storefronts (`$0 / $9 / $29 / $99 mo`)
-1. **[Flagship 53-in-1 B2B & DeFi Intelligence Gateway](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**
+1. **[Flagship 80-in-1 B2B & DeFi Intelligence Gateway](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**
 2. **[Crypto Rug-Pull & Honeypot Scanner API](https://rapidapi.com/%E9%AD%AF21/api/crypto-rug-pull-honeypot-scanner-api)**
 3. **[Hyperliquid Funding Rates & DeFi Macro API](https://rapidapi.com/%E9%AD%AF21/api/hyperliquid-funding-rates-defi-macro-api)**
 4. **[Polymarket Live Prediction Markets & Event Odds API](https://rapidapi.com/%E9%AD%AF21/api/polymarket-live-prediction-markets-event-odds-api)**

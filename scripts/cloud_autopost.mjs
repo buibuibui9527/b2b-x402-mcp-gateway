@@ -111,7 +111,17 @@ const ROTATION = [
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const img = it.image || "library/nginx";
-      return `Zero-key DevSecOps audit: ${img} freshness + live CVE checks across all 8 languages (npm/PyPI/Rust/Go/Ruby/Maven/NuGet/PHP).\n\n${count} APIs + 16 MCP skills live.\n\nGrab all 6 Starter Kits ($19 USDC direct):`;
+      return `Zero-key DevSecOps audit: ${img} freshness + live CVE checks across 10 languages.\n\n${count} APIs + 20 MCP skills live.\n\nGrab all 7 Starter Kits ($19 USDC direct):`;
+    },
+  },
+  {
+    slug: "nasa-eonet-disasters",
+    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
+    ctaLabel: "Global Disaster, Seismic & Climate Risk Monitor Kit ($19 USDC · 0% Fee)",
+    format: (d, count) => {
+      const it = (d.items || [])[0] || {};
+      const ev = (it.title || "Active global events").slice(0, 64);
+      return `Live NASA EONET + USGS seismic + Open-Meteo risk monitor: tracking "${ev}".\n\n${count} zero-key APIs + 20 MCP skills live.\n\nDeploy the turnkey Node.js Risk Monitor Kit ($19 USDC direct):`;
     },
   },
 ];
