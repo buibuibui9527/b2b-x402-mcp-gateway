@@ -84,34 +84,34 @@ const ROTATION = [
   },
   {
     slug: "domain-whois-rdap",
-    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
-    ctaLabel: "RDAP Phishing-Age + GitHub GHSA SecOps Auditor Kit ($19 USDC · 0% Fee)",
+    ctaUrl: "https://contra.com/products/HI0Z8qcZ-domain-phishing-age-rdapdmarc-git-hub-ghsa-sec-ops-auditor-kit",
+    ctaLabel: "RDAP Phishing-Age + GitHub GHSA SecOps Auditor Kit ($29 Card / $19 USDC)",
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const dom = it.domain || "openai.com";
       const age = it.ageDays ?? "live";
-      return `Zero-key SecOps check: ${dom} age ${age}d via IANA RDAP + live GitHub GHSA advisories.\n\nGateway just crossed ${count} live APIs + 14 MCP skills.\n\nGrab our 5 zero-key Starter Kits ($19 USDC direct):`;
+      return `Zero-key SecOps check: ${dom} age ${age}d via IANA RDAP + live GitHub GHSA advisories.\n\n${count} live APIs + 22 MCP skills.\n\nInstant ZIP on Contra ($29 · 0% fee) or $19 USDC on /shop:`;
     },
   },
   {
     slug: "crypto-global-dominance",
-    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
-    ctaLabel: "Bitcoin Mempool + Crypto Global Dominance Macro Desk Kit ($19 USDC · 0% Fee)",
+    ctaUrl: "https://contra.com/products/3gUoqTYR-bitcoin-mempool-crypto-dominance-and-hyperliquid-macro-desk-kit",
+    ctaLabel: "Bitcoin Mempool + Crypto Global Dominance Macro Desk Kit ($29 Card / $19 USDC)",
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const btc = it.dominancePct?.btc ?? "live";
       const regime = it.dominanceRegime || "LIVE";
-      return `Live crypto dominance pulse: BTC ${btc}% (${regime}) + real-time BTC mempool fees & Hyperliquid funding APR.\n\n${count} zero-key APIs live.\n\nSelf-host the full Macro Desk Kit ($19 USDC direct):`;
+      return `Live crypto dominance pulse: BTC ${btc}% (${regime}) + real-time BTC mempool fees & Hyperliquid funding APR.\n\n${count} zero-key APIs live.\n\nSelf-host the full Macro Desk Kit ($29 ZIP / $19 USDC):`;
     },
   },
   {
     slug: "dockerhub-image-intel",
-    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
-    ctaLabel: "Polyglot 8-Language Supply-Chain & Docker CVE Kit ($19 USDC · 0% Fee)",
+    ctaUrl: "https://contra.com/products/ME6KApkw-8-language-supply-chain-and-docker-hub-cve-auditor-kit",
+    ctaLabel: "8-Language Supply-Chain & Docker Hub CVE Auditor Kit ($29 Card / $19 USDC)",
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const img = it.image || "library/nginx";
-      return `Zero-key DevSecOps audit: ${img} freshness + live CVE checks across 10 languages.\n\n${count} APIs + 20 MCP skills live.\n\nGrab all 7 Starter Kits ($19 USDC direct):`;
+      return `Zero-key DevSecOps audit: ${img} freshness + live CVE checks across 10 languages.\n\n${count} APIs + 22 MCP skills live.\n\nInstant ZIP on Contra ($29 · 0% fee) or $19 USDC on /shop:`;
     },
   },
   {
