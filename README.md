@@ -1,23 +1,31 @@
 # B2B, DeFi & Security Intelligence MCP Server (53-in-1 Official APIs + Agent Skills + x402 Base USDC + RapidAPI)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
+[![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
 [![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
-[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-Free%20%2F%20%249%20%2F%20%2429%20%2F%20%2499-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
-[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-x402%20Verified-14b8a6)](https://payapi.market/provider/lushha21)
+[![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
+[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-32%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
 [![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(53%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
-[![Apify Store](https://img.shields.io/badge/Apify%20Store-Bulk%20Actors-f59e0b)](https://apify.com/shaochen1491)
+[![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
 
 > **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
 > Query **53 live official public B2B, government, cybersecurity, Solana & EVM smart-contract verification, 4-language npm/PyPI/Rust/Go/GitHub supply-chain, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, and `$1 / $5` Self-Serve Prepaid API Key Passes — via **Remote MCP**, **1-Line `npx` stdio proxy**, **Agent Skills (`skills/`)**, **RapidAPI (credit-card plans)**, **PayAPI Market**, or **x402 v2 Base Mainnet USDC**.
 
 ---
 
-## Ready-to-Install AI Agent Skills (`SKILL.md` for Claude Code, Cursor, Codex & OpenClaw)
+## Ready-to-Install AI Agent Skills (10 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
 
 Install our free agent workflow skills directly from this repo:
 - **[`skills/crypto-token-risk-auditor/SKILL.md`](./skills/crypto-token-risk-auditor/SKILL.md)** — Honeypot/rug-pull contract audit + Hyperliquid perp funding + 360° token risk briefing
+- **[`skills/solana-rug-and-rust-auditor/SKILL.md`](./skills/solana-rug-and-rust-auditor/SKILL.md)** — Solana SPL token RugCheck + EVM Sourcify v2 + Rust Cargo crate CVE audit
+- **[`skills/crypto-macro-regime-radar/SKILL.md`](./skills/crypto-macro-regime-radar/SKILL.md)** — Real-time macro regime (Fear & Greed + BTC mempool + Hyperliquid OI + DeFiLlama TVL)
+- **[`skills/hyperliquid-funding-arbitrage/SKILL.md`](./skills/hyperliquid-funding-arbitrage/SKILL.md)** — Cross-venue Hyperliquid vs dYdX v4 extreme funding rate arbitrage
+- **[`skills/polymarket-odds-tracker/SKILL.md`](./skills/polymarket-odds-tracker/SKILL.md)** — Live Polymarket prediction market probabilities & event odds tracking
 - **[`skills/vc-sec-due-diligence/SKILL.md`](./skills/vc-sec-due-diligence/SKILL.md)** — SEC Form D/8-K + GLEIF LEI + GitHub breakout + 360° company due diligence
-- **[`skills/zero-day-cyber-compliance/SKILL.md`](./skills/zero-day-cyber-compliance/SKILL.md)** — CISA KEV zero-days + OSV.dev CVEs + Cloudflare DNS/SPF/DMARC security grading
+- **[`skills/zero-day-cyber-compliance/SKILL.md`](./skills/zero-day-cyber-compliance/SKILL.md)** — CISA KEV zero-days + OSV.dev CVEs + NVD v2.0 + supply-chain audit
+- **[`skills/domain-phishing-dmarc-audit/SKILL.md`](./skills/domain-phishing-dmarc-audit/SKILL.md)** — Cloudflare DoH SPF/DMARC/DKIM domain spoofing & phishing audit
+- **[`skills/govtech-tenders-hunter/SKILL.md`](./skills/govtech-tenders-hunter/SKILL.md)** — EU TED Tenders + World Bank Projects + US Federal Register procurement scout
+- **[`skills/enterprise-daily-macro-brief/SKILL.md`](./skills/enterprise-daily-macro-brief/SKILL.md)** — 8-source morning executive intelligence briefing
 
 ## Copy-Paste Framework Examples (`examples/`)
 - **Coinbase AgentKit / x402-fetch (Node.js)**: [`examples/coinbase-agentkit-x402.mjs`](./examples/coinbase-agentkit-x402.mjs)
@@ -53,12 +61,13 @@ Install our free agent workflow skills directly from this repo:
 }
 ```
 
-### Option 3 — Credit-Card Monthly Subscriptions (No Crypto Wallet Required)
-Subscribe directly on **[RapidAPI Hub](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**:
-- **BASIC**: `$0/mo` (100 req/mo)
-- **PRO**: `$9/mo` (2,500 req/mo)
-- **ULTRA**: `$29/mo` (15,000 req/mo)
-- **MEGA**: `$99/mo` (75,000 req/mo)
+### Option 3 — Credit-Card Monthly Subscriptions across 6 Vertical RapidAPI Storefronts (`$0 / $9 / $29 / $99 mo`)
+1. **[Flagship 53-in-1 B2B & DeFi Intelligence Gateway](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**
+2. **[Crypto Rug-Pull & Honeypot Scanner API](https://rapidapi.com/%E9%AD%AF21/api/crypto-rug-pull-honeypot-scanner-api)**
+3. **[Hyperliquid Funding Rates & DeFi Macro API](https://rapidapi.com/%E9%AD%AF21/api/hyperliquid-funding-rates-defi-macro-api)**
+4. **[Polymarket Live Prediction Markets & Event Odds API](https://rapidapi.com/%E9%AD%AF21/api/polymarket-live-prediction-markets-event-odds-api)**
+5. **[SEC EDGAR Form D Startup Funding & 8-K M&A API](https://rapidapi.com/%E9%AD%AF21/api/sec-edgar-form-d-startup-funding-8-k-m-a-api)**
+6. **[CISA Zero-Day KEV, OSV CVE & Domain DMARC Security API](https://rapidapi.com/%E9%AD%AF21/api/cisa-zero-day-kev-osv-cve-domain-dmarc-security-api)**
 
 ---
 
@@ -66,6 +75,7 @@ Subscribe directly on **[RapidAPI Hub](https://rapidapi.com/%E9%AD%AF21/api/b2b-
 | Standard | Live URL |
 | :--- | :--- |
 | **Interactive Free Lookup Hub** | https://b2b-x402-gateway.lushha21.workers.dev/ |
+| **Direct Starter Kits Shop (`$19 USDC`, 0% Fee)** | https://b2b-x402-gateway.lushha21.workers.dev/shop |
 | **AI Agent Integration & Comparison Guide** | https://b2b-x402-gateway.lushha21.workers.dev/agents |
 | **Remote MCP Endpoint (JSON-RPC)** | `POST https://b2b-x402-gateway.lushha21.workers.dev/mcp` |
 | **MCP Server Card** | https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json |
@@ -133,11 +143,21 @@ MIT
 
 ---
 
-## 🛠️ Production Starter Kits ($29) & Custom Builds ($150–, 0% Fee on Contra)
+## 🛠️ Production Starter Kits (`$19 USDC` Direct / `$29` Card) & Custom Builds (`$150–$180`, 0% Fee on Contra)
 
 Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-hour build?
-- **\ Starter Kit (Instant ZIP)**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
-- **\ Custom Build (2 Days)**: [Custom MCP Server for Claude, Cursor & AI Agents](https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents)
-- **\ Custom Build (2 Days)**: [Serverless Crypto, DeFi or Business Alert Telegram Bot](https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot)
-- **\ Custom Build (2 Days)**: [Serverless REST API or Multi-Source Web Scraper](https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper)
-- **32+ Live x402 APIs on PayAPI Market**: https://payapi.market/provider/lushha21
+
+### Direct Zero-Fee Base x402 Shop (`$19 USDC` — Instant Download)
+- **Browse All 3 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
+- `GET /shop/buy/telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC`)
+- `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
+- `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
+
+### Credit-Card / Contra Storefront (`$29` Starter Kits & `$150–$180` 48h Custom Builds)
+- **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
+- **`$29` Starter Kit #2**: [Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit](https://contra.com/products/7TrvMeur-multi-chain-rug-pull-and-hyperliquid-funding-scanner-kit)
+- **`$29` Starter Kit #3**: [SEC Form D Funding + CISA Zero-Day Compliance Monitor Kit](https://contra.com/products/VibmkGrW-sec-form-d-funding-cisa-zero-day-compliance-monitor-kit)
+- **`$180` Custom Build (48h)**: [Custom MCP Server for Claude, Cursor & AI Agents](https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents)
+- **`$150` Custom Build (48h)**: [Serverless Crypto, DeFi or Business Alert Telegram Bot](https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot)
+- **`$150` Custom Build (48h)**: [Serverless REST API or Multi-Source Web Scraper](https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper)
+- **32 Live x402 APIs on PayAPI Market**: https://payapi.market/provider/lushha21

@@ -13,43 +13,63 @@ const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || "").trim();
 const ROTATION = [
   {
     slug: "hyperliquid-funding",
-    ctaUrl: "https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit",
-    ctaLabel: "Zero-VPS Telegram Bot + MCP Starter Kit ($29)",
+    ctaUrl: "https://b2b-x402-gateway.lushha21.workers.dev/shop",
+    ctaLabel: "Direct Base x402 Shop — 3 Zero-Key Starter Kits ($19 USDC, 0% Fee)",
     format: (d, count) => {
       const top = (d.topExtremeFunding || d.items || [])[0];
       const coin = top?.coin || top?.symbol || "perps";
       const apr = top?.annualizedPct ?? top?.fundingAnnualizedPct ?? "live";
-      return `Live Hyperliquid funding radar: ${coin} at ${apr}% APR.\n\nQuery ${count} zero-key DeFi & B2B APIs via @b2b_x402_alpha_bot.\n\nDeploy your own Zero-VPS Telegram Bot + MCP Server in 5 min ($29 Starter Kit):`;
+      return `Live Hyperliquid funding radar: ${coin} at ${apr}% APR.\n\nQuery ${count} zero-key DeFi & B2B APIs via @b2b_x402_alpha_bot.\n\nGrab our 3 Zero-VPS Starter Kits direct via Base x402 USDC ($19 · 0% fee):`;
     },
   },
   {
     slug: "solana-token-audit",
     ctaUrl: "https://contra.com/products/7TrvMeur-multi-chain-rug-pull-and-hyperliquid-funding-scanner-kit",
-    ctaLabel: "Multi-Chain Rug-Pull & Funding Scanner Kit ($29)",
+    ctaLabel: "Multi-Chain Rug-Pull & Funding Scanner Kit ($29 Card / $19 USDC)",
     format: (d, count) => {
       const score = d.riskScore ?? d.score ?? "live";
       const level = d.riskLevel ?? "audited";
-      return `Zero-key Solana + EVM rug-pull audit: live RugCheck + GoPlus + DexScreener scoring (${score}/100 ${level}) in <300ms.\n\n${count} live APIs via MCP & PayAPI.\n\nGrab the full zero-API-key Multi-Chain Scanner + Hyperliquid APR Kit ($29):`;
+      return `Zero-key Solana + EVM rug-pull audit: live RugCheck + GoPlus + DexScreener scoring (${score}/100 ${level}) in <300ms.\n\n${count} live APIs via MCP & PayAPI.\n\nGet the full zero-API-key Multi-Chain Scanner + Hyperliquid APR Kit:`;
     },
   },
   {
     slug: "pypi-package-security",
     ctaUrl: "https://contra.com/products/VibmkGrW-sec-form-d-funding-cisa-zero-day-compliance-monitor-kit",
-    ctaLabel: "SEC Form D + CISA Zero-Day Monitor Kit ($29)",
+    ctaLabel: "SEC Form D + CISA Zero-Day Monitor Kit ($29 Card / $19 USDC)",
     format: (d, count) => {
       const pkg = d.package || "langchain";
       const cves = d.vulnerabilityCount ?? d.cveCount ?? "live";
-      return `B2B SecOps check: ${pkg} scanned via deps.dev + OSV.dev (${cves} advisories tracked) + live CISA zero-days & SEC Form D.\n\n${count} zero-key APIs live.\n\nGet our zero-API-key SEC Form D + CISA + DMARC Monitor Kit ($29):`;
+      return `B2B SecOps check: ${pkg} scanned via deps.dev + OSV.dev (${cves} advisories tracked) + live CISA zero-days & SEC Form D.\n\n${count} zero-key APIs live.\n\nDeploy our zero-API-key SEC Form D + CISA + DMARC Monitor Kit:`;
+    },
+  },
+  {
+    slug: "polymarket-markets",
+    ctaUrl: "https://rapidapi.com/%E9%AD%AF21/api/polymarket-live-prediction-markets-event-odds-api",
+    ctaLabel: "Polymarket Live Prediction Markets & Event Odds API (RapidAPI $0–$99/mo)",
+    format: (d, count) => {
+      const item = (d.items || [])[0];
+      const q = (item?.question || item?.title || "Live prediction markets").slice(0, 72);
+      return `Live Polymarket odds pulse: "${q}"\n\nStream structured prediction market probabilities + ${count} official APIs with zero upstream keys.\n\nFree tier + credit-card plans on RapidAPI:`;
+    },
+  },
+  {
+    slug: "sec-form-d",
+    ctaUrl: "https://rapidapi.com/%E9%AD%AF21/api/sec-edgar-form-d-startup-funding-8-k-m-a-api",
+    ctaLabel: "SEC EDGAR Form D Startup Funding & 8-K M&A API (RapidAPI $0–$99/mo)",
+    format: (d, count) => {
+      const item = (d.items || [])[0];
+      const issuer = item?.entityName || item?.companyName || item?.title || "new private placement";
+      return `Live SEC EDGAR Form D radar: tracking ${issuer} & 8-K M&A filings in real time.\n\nZero-key JSON for VC deal-flow & AI agents (${count} APIs live).\n\nTry free on RapidAPI ($0–$99/mo):`;
     },
   },
   {
     slug: "crypto-market-regime",
     ctaUrl: "https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot",
-    ctaLabel: "Custom Signal Bot ($150)",
+    ctaLabel: "Custom Serverless Signal Bot ($150 · 48h on Contra)",
     format: (d, count) => {
       const regime = d.regime || d.marketRegime || "Live";
       const fg = d.fearGreed?.value ?? d.fearGreedIndex ?? "live";
-      return `Crypto macro regime snapshot: ${regime} (Fear & Greed: ${fg}) combining BTC mempool fees, Hyperliquid OI & DeFiLlama TVL.\n\n${count} zero-key APIs live via MCP + PayAPI + RapidAPI.\n\nCustom Telegram alert bot ($150 · 48h):`;
+      return `Crypto macro regime snapshot: ${regime} (Fear & Greed: ${fg}) combining BTC mempool fees, Hyperliquid OI & DeFiLlama TVL.\n\n${count} zero-key APIs live via MCP + PayAPI + 6 RapidAPI hubs.\n\nCustom Telegram alert bot ($150 · 48h):`;
     },
   },
 ];
