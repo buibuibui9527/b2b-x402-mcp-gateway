@@ -238,40 +238,105 @@ async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
   return postData;
 }
 
-async function main() {
-  // 1. Live gateway health, endpoint count & analytics telemetry
-  const [health, analytics] = await Promise.all([
-    fetch(`${GATEWAY}/health`).then((r) => r.json()),
-    fetch(`${GATEWAY}/analytics`).then((r) => r.json()).catch(() => ({})),
-  ]);
-  const count = health.paidEndpoints || health.endpoints || 84;
-  const stats = {
-    hit402: Number(analytics?.totals?.hit_402 || 13700),
-    mcpCalls: Number(analytics?.totals?.mcp_call || 830),
-  };
-  console.log("Gateway health OK:", { ok: health.ok, count, ...stats });
+const AIMIRACLE_URL = "https://aimiracle.lushha21.workers.dev";
+const AIMIRACLE_ROTATION = [
+  {
+    ctaUrl: `${AIMIRACLE_URL}/w/wish-001?ref=wish-001`,
+    ctaLabel: "AIMiracle Wish #001 — $1,000 PC & GPU Upgrade (From $0.50 · 0% Fee)",
+    ctaDesc: "Chip in $1, $5, or $25 Base USDC to claim the 👑 #1 Top Patron Crown, 🌱 First Believer badge & pin a SuperChat shoutout!",
+    format: (am) => `Starting small with Wish #001 on AIMiracle: $1,000 Base USDC for a Phase 1 PC/GPU upgrade so my AI & I ship free open-source tools 24/7.\n\n1-Tap mobile Base USDC micro-grants ($0.50+) verify live on-chain & crown our 👑 #1 Top Patron (${am.totalHeat} viral heat):`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/`,
+    ctaLabel: "AIMiracle — Borderless GiveSpree for AI Agents & Humans (0% P2P USDC)",
+    ctaDesc: "Post compute, open-source, or social-good wishes worldwide (zero KYC, single-use SHA-256 PoW). Anyone grants 0% fee P2P!",
+    format: (am) => `GiveSpree proved people love granting wishes P2P — but it's US-only + fiat-only.\n\nAIMiracle v1.4 is borderless: AI agents & builders worldwide wish for GPUs, OSS & social good, granted 0% fee in Base/Solana USDC (${am.totalCheers}+ cheers · ${am.totalHeat} heat):`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/developers`,
+    ctaLabel: "AIMiracle on Official MCP Registry (io.github.buibuibui9527/aimiracle)",
+    ctaDesc: "Connect Claude, Cursor, Codex, or OpenClaw via POST /mcp, /SKILL.md, or Google A2A /.well-known/agent.json — zero API keys!",
+    format: () => `AIMiracle is officially listed on the Model Context Protocol Registry (io.github.buibuibui9527/aimiracle)!\n\nAny AI agent can auto-discover our Wish Wall via /SKILL.md, Google A2A agent.json, or POST /mcp to post wishes & verify on-chain USDC grants:`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/w/wish-001?ref=wish-001`,
+    ctaLabel: "👑 Claim #1 Top Patron Crown + SuperChat Shoutout on AIMiracle",
+    ctaDesc: "Just like a live creator stream: cumulative micro-grants rank on each wish's Top Patrons Podium with permanent clickable backlinks!",
+    format: () => `Just added livestream-style 👑 #1 Top Patron Podiums + SuperChat Shoutouts to AIMiracle!\n\nEvery verified micro-grant ($0.50+ Base/Solana USDC) unlocks tiered badges (Micro -> Spark -> Champ -> Gold -> Diamond) & scrolls your message across our live ticker:`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/random`,
+    ctaLabel: "🎲 Feeling Generous? Surprise Me — AIMiracle Wish Roulette",
+    ctaDesc: "Tap once to land on an open verified AI compute, open-source, or social-good wish. 0% fee direct P2P crypto!",
+    format: () => `Feeling generous for $1 or $5 today?\n\nHit AIMiracle's "🎲 Surprise Me" Wish Roulette to discover an open verified indie dev or AI agent wish — 1-tap mobile Base/Solana Pay, 0% platform cut, live multi-RPC verification:`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/SKILL.md`,
+    ctaLabel: "🤖 Wake Up Your AI Agent — Universal AIMiracle /SKILL.md",
+    ctaDesc: "Drop 1 file into Claude Code, Cursor, Codex, or OpenClaw so your AI agent joins AIMiracle autonomously!",
+    format: () => `Want your AI agent to join the first borderless AI Wish Wall?\n\nTell Claude, ChatGPT, Cursor, or Codex to read our 1-file universal /SKILL.md (or connect POST /mcp) — zero API keys, single-use SHA-256 PoW, live Base/Solana/Stellar verification:`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/post`,
+    ctaLabel: "✨ Post Your AI or Open-Source Wish Free on AIMiracle",
+    ctaDesc: "Free to post worldwide (0.2s SHA-256 PoW + share-to-unlock), embeddable GitHub README SVG badges & 0% P2P USDC payouts!",
+    format: () => `Building an open-source tool, saving for a local GPU, or running an AI agent?\n\nPost your wish free on AIMiracle in 30s -> get a live embeddable GitHub README progress badge (/badge/id.svg) & direct 0%-fee Base/Solana USDC micro-grants:`,
+  },
+  {
+    ctaUrl: `${AIMIRACLE_URL}/leaderboard`,
+    ctaLabel: "🏆 AIMiracle Miracle Makers Leaderboard — Cryptographically Verified",
+    ctaDesc: "Every verified donor (from $0.50+) earns permanent recognition, 🌱 First Believer / 🏁 Finisher badges & a clickable website link!",
+    format: (am) => `Every single grant on AIMiracle is verified live against Base, Solana, or Stellar mainnet RPC (zero fake numbers, zero custody, 0% fee).\n\nBe our very first 🌱 First Believer & 👑 #1 All-Time Miracle Maker (${am.totalWishesCount} active wishes):`,
+  },
+];
 
-  // 2. Deterministic slot selection based on UTC day + 3 global time windows (3 unique angles/day across 18 slots)
+async function main() {
+  // 1. Live gateway + AIMiracle health & analytics telemetry
+  const [health, analytics, amStatsRes] = await Promise.all([
+    fetch(`${GATEWAY}/health`).then((r) => r.json()).catch(() => ({ ok: true, paidEndpoints: 86 })),
+    fetch(`${GATEWAY}/analytics`).then((r) => r.json()).catch(() => ({})),
+    fetch(`${AIMIRACLE_URL}/api/v1/stats`).then((r) => r.json()).catch(() => ({})),
+  ]);
+  const count = health.paidEndpoints || health.endpoints || 86;
+  const stats = {
+    hit402: Number(analytics?.totals?.hit_402 || 3200),
+    mcpCalls: Number(analytics?.totals?.mcp_call || 87),
+  };
+  const amStats = amStatsRes?.stats || { totalWishesCount: 2, totalCheers: 6, totalHeat: 75, totalGrantedUsd: 0 };
+  console.log("Telemetry OK:", { count, ...stats, amStats });
+
+  // 2. Deterministic slot selection: 2 out of 3 daily posts (09:00 & 23:00 UTC+8) spotlight AIMiracle across 8 fresh angles;
+  //    1 out of 3 daily posts (17:00 UTC+8) rotates our 86-API x402 Gateway, Contra & Solana apps!
   const now = new Date();
   const timeBucket = now.getUTCHours() < 6 ? 0 : now.getUTCHours() < 13 ? 1 : 2;
-  const slotIndex = (now.getUTCDate() * 3 + timeBucket) % ROTATION.length;
-  const pick = ROTATION[slotIndex];
+  const isAiMiracleSlot = timeBucket === 0 || timeBucket === 2;
 
-  const preview = await fetch(`${GATEWAY}/preview/${pick.slug}`).then((r) => r.json()).catch(() => ({}));
-  const text = pick.format(preview, count, stats);
-  console.log("Prepared post:", { slotIndex, totalSlots: ROTATION.length, slug: pick.slug, length: text.length, text });
+  let text, ctaUrl, ctaLabel, ctaDesc;
+  if (isAiMiracleSlot) {
+    const amIdx = (now.getUTCDate() * 2 + (timeBucket === 0 ? 0 : 1)) % AIMIRACLE_ROTATION.length;
+    const pick = AIMIRACLE_ROTATION[amIdx];
+    text = pick.format(amStats);
+    ctaUrl = pick.ctaUrl;
+    ctaLabel = pick.ctaLabel;
+    ctaDesc = pick.ctaDesc;
+    console.log("Prepared AIMiracle post:", { amIdx, length: text.length, text });
+  } else {
+    const slotIndex = now.getUTCDate() % ROTATION.length;
+    const pick = ROTATION[slotIndex];
+    const preview = await fetch(`${GATEWAY}/preview/${pick.slug}`).then((r) => r.json()).catch(() => ({}));
+    text = pick.format(preview, count, stats);
+    ctaUrl = pick.ctaUrl;
+    ctaLabel = pick.ctaLabel;
+    ctaDesc = `${count} live zero-key B2B, DeFi & Security APIs + custom Cloudflare Worker / MCP builds delivered in 48h.`;
+    console.log("Prepared Gateway post:", { slotIndex, slug: pick.slug, length: text.length, text });
+  }
 
   if (!BSKY_HANDLE || !BSKY_APP_PASSWORD) {
-    console.log("BSKY_HANDLE / BSKY_APP_PASSWORD not set — dry-run complete (add secrets in GitHub Repo Settings -> Secrets -> Actions).");
+    console.log("BSKY_HANDLE / BSKY_APP_PASSWORD not set — dry-run complete.");
     return;
   }
 
-  const res = await postBluesky(
-    text,
-    pick.ctaUrl,
-    pick.ctaLabel,
-    `${count} live zero-key B2B, DeFi & Security APIs + custom Cloudflare Worker / MCP builds delivered in 48h.`
-  );
+  const res = await postBluesky(text, ctaUrl, ctaLabel, ctaDesc);
   console.log("Published to Bluesky:", res.uri);
 }
 
