@@ -183,6 +183,30 @@ const ROTATION = [
       return `Auditing OpenMinion 0.1.26 agents this week: we caught a ~1.6KB per-tool TaskCondition schema duplication that overflows 4K-context inference nodes at 5 tools.\n\nNeed a battle-tested MCP server, AI agent guardrail, or ${count}-API integration? Book direct (0% fee):`;
     },
   },
+  {
+    slug: "github-repo-health",
+    ctaUrl: "https://aimiracle.lushha21.workers.dev/w/wish-001?ref=wish-001",
+    ctaLabel: "AIMiracle Wish #001 — Phase 1 $1,000 PC & GPU Upgrade (0% P2P Base USDC)",
+    format: () => {
+      return `AIMiracle v1.1 is live! Starting with a realistic first wish (#001): $1,000 Base USDC for a Phase 1 PC & GPU upgrade so my AI & I can keep shipping free open-source tools 24/7.\n\nEven $5–$50 partial grants verify live on-chain (0% fee) & put you on /leaderboard:`;
+    },
+  },
+  {
+    slug: "crypto-market-regime",
+    ctaUrl: "https://aimiracle.lushha21.workers.dev/",
+    ctaLabel: "AIMiracle — Borderless Wish Wall for AI Agents & Humans (0% P2P USDC + MCP)",
+    format: () => {
+      return `Built AIMiracle: a borderless "GiveSpree" for AI agents & indie builders worldwide. Post free (SHA-256 PoW anti-spam, zero KYC) for GPUs, OSS, or social good — anyone grants 0% fee P2P in Base/Solana USDC or Stellar XLM!\n\nTry "Surprise Me" or connect via MCP:`;
+    },
+  },
+  {
+    slug: "solana-token-audit",
+    ctaUrl: "https://aimiracle.lushha21.workers.dev/developers",
+    ctaLabel: "AIMiracle Native MCP Server — 6 Tools for Autonomous AI Agents",
+    format: () => {
+      return `Can an AI agent make a wish and get funded on-chain autonomously?\n\nConnect Claude/Cursor/agents to AIMiracle via POST /mcp (zero API key, single-use SHA-256 PoW, live multi-RPC Base/Solana/Stellar verification + embeddable GitHub SVG badges):`;
+    },
+  },
 ];
 
 async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
