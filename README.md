@@ -1,12 +1,13 @@
-# B2B, DeFi & Security Intelligence MCP Server (84-in-1 Official APIs + 22 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
+# B2B, DeFi & Security Intelligence MCP Server (86-in-1 Official APIs + 24 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
 [![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
 [![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
-[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-42%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
-[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(84%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
+[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-52%2B%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
+[![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(86%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
+[![AIMiracle Wish #001](https://aimiracle.lushha21.workers.dev/badge/wish-001.svg)](https://aimiracle.lushha21.workers.dev/w/wish-001?ref=wish-001)
 
 > **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
 > Query **84 live official public B2B, government, cybersecurity, 10-language supply-chain (npm/PyPI/Rust/Go/RubyGems/Maven/NuGet/Packagist/Elixir Hex/Dart Pub), EVM L1/L2 gas oracle (ETH/Base/Arb/OP), IMF WEO macro forecasts, RIPE NCC BGP/RPKI hijack validation, global AQI/PM2.5 ESG air quality, NASA EONET disasters, USGS earthquakes, OpenFDA drug safety, NIH PubChem/PubMed, Solana/BTC/ETH Layer-1 telemetry, World Bank macro, IP/ASN geolocation, ECB FX rates, global weather risk, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance, Hacker News & StackOverflow dev signals, Wikidata/Wikipedia trends, OpenLibrary ISBNs, smart-contract verification, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, `$1 / $5` Self-Serve Prepaid API Key Passes, and **7 Zero-Fee `$19 USDC` Starter Kits (`/shop`)** — via **Remote MCP**, **1-Line `npx` stdio proxy**, **22 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market (42 shelves)**, or **x402 v2 Base Mainnet USDC**.
@@ -74,7 +75,7 @@ Install our free agent workflow skills directly from this repo:
 ```
 
 ### Option 3 — Credit-Card Monthly Subscriptions across 6 Vertical RapidAPI Storefronts (`$0 / $9 / $29 / $99 mo`)
-1. **[Flagship 84-in-1 B2B & DeFi Intelligence Gateway](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**
+1. **[Flagship 86-in-1 B2B & DeFi Intelligence Gateway](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)**
 2. **[Crypto Rug-Pull & Honeypot Scanner API](https://rapidapi.com/%E9%AD%AF21/api/crypto-rug-pull-honeypot-scanner-api)**
 3. **[Hyperliquid Funding Rates & DeFi Macro API](https://rapidapi.com/%E9%AD%AF21/api/hyperliquid-funding-rates-defi-macro-api)**
 4. **[Polymarket Live Prediction Markets & Event Odds API](https://rapidapi.com/%E9%AD%AF21/api/polymarket-live-prediction-markets-event-odds-api)**
@@ -98,7 +99,7 @@ Install our free agent workflow skills directly from this repo:
 
 ---
 
-## Full Value Ladder (84 Live Endpoints)
+## Full Value Ladder (86 Live Endpoints)
 
 ### Self-Serve Prepaid API Key Passes (x402 One-Click Key Vending)
 | Tool / Slug | Credits Included | x402 Price (Base USDC) | Usage |
@@ -114,6 +115,7 @@ Install our free agent workflow skills directly from this repo:
 | `report-token-risk` | 6 feeds: DexScreener + GeckoTerminal + CoinGecko + DeFiLlama Chains + Stablecoins + Polymarket | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-token-risk) |
 | `report-cyber-compliance` | 4 sources: CISA KEV + OSV.dev + SEC 8-K + Federal Register | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-cyber-compliance) |
 | `report-defi-protocol-due-diligence` | 4+ sources: DeFiLlama Exploits + Hyperliquid Perps + Chain TVL + Polymarket (+ optional GoPlus) | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-defi-protocol-due-diligence) |
+| `report-domain-threat-360` | 4 sources: IANA RDAP Domain Age + Cloudflare SPF/DMARC + RIPE BGP/RPKI Hijack Guard + IP/ASN Geo | `$0.250` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/report-domain-threat-360) |
 
 ### Multi-Source Composite Intelligence Bundles (`$0.045–$0.050`)
 | Tool / Slug | Combined Official Sources | x402 Price (Base USDC) | Free Preview |
@@ -123,6 +125,7 @@ Install our free agent workflow skills directly from this repo:
 | `bundle-cyber-risk` | CISA KEV + OSV.dev CVEs + SEC 8-K | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-cyber-risk) |
 | `bundle-defi-macro` | DeFiLlama Chains + Stablecoins + DexScreener | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-defi-macro) |
 | `bundle-gov-procurement` | EU TED Tenders + World Bank + Federal Register | `$0.045` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-gov-procurement) |
+| `bundle-supply-chain-audit` | Multi-Ecosystem Package/Repo Risk + GitHub GHSA + CISA KEV | `$0.050` | [Try Free](https://b2b-x402-gateway.lushha21.workers.dev/tools/bundle-supply-chain-audit) |
 
 ### Individual & Cross-Venue Official-API Tools (68 Live Endpoints, `$0.008–$0.025`)
 - **Finance, Macro, FX, Crypto, L1 Telemetry, Perps & Prediction Markets**: `solana-rpc-network-health` (Solana Mainnet Live TPS & Epoch), `worldbank-macro-indicators` (World Bank GDP/CPI/Unemployment), `frankfurter-fx-rates` (Official ECB 30+ Currency FX & Converter), `bitcoin-mempool-network` (Mempool.space Fees + Difficulty + Blocks), `crypto-global-dominance` (CoinGecko Global Dominance + ETH Blockscout Gas), `crypto-market-regime` (Fear & Greed + BTC Mempool + Hyperliquid OI/Funding + TVL), `perp-funding-arbitrage` (Hyperliquid vs dYdX v4), `defi-protocol-hacks`, `hyperliquid-funding`, `polymarket-markets`, `coingecko-trending`, `geckoterminal-trending`, `sec-form-d`, `sec-8k`, `gleif-lei`, `fdic-banks`, `defillama-chains`, `defillama-stablecoins`, `dexscreener-pairs`
@@ -144,7 +147,7 @@ curl -i "https://b2b-x402-gateway.lushha21.workers.dev/v1/coingecko-trending"
 # 3) Full dataset via Prepaid API Key Pass (minted via /v1/pass-starter or /v1/pass-pro)
 curl -H "X-API-Key: b2b_live_YOUR_KEY" "https://b2b-x402-gateway.lushha21.workers.dev/v1/report-token-risk"
 
-# 4) List all 53 Remote MCP tools
+# 4) List all 86 Remote MCP tools
 curl -X POST "https://b2b-x402-gateway.lushha21.workers.dev/mcp" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
