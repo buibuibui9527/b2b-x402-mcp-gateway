@@ -1,22 +1,24 @@
 # B2B, DeFi & Security Intelligence MCP Server (86-in-1 Official APIs + 24 Agent Skills + x402 Base USDC + 6 RapidAPI Hubs)
 
 [![Live Hub](https://img.shields.io/badge/Live%20Lookup%20Hub-Free%20Browser%20Preview-0ea5e9)](https://b2b-x402-gateway.lushha21.workers.dev/)
-[![Direct Shop](https://img.shields.io/badge/Starter%20Kits-%2419%20USDC%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
-[![x402scan Verified](https://img.shields.io/badge/x402scan-Base%20USDC%20Verified-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
+[![Direct Shop](https://img.shields.io/badge/Base%20USDC%20Instant%20Shop-%241%20%7C%20%245%20%7C%20%2419%20(0%25%20Fee)-22c55e)](https://b2b-x402-gateway.lushha21.workers.dev/shop)
+[![x402scan Verified](https://img.shields.io/badge/x402scan-86%20Endpoints%20Indexed-10b981)](https://www.x402scan.com/server/977ece75-7bd8-410f-82b6-82b86fd608f0)
 [![RapidAPI Hub](https://img.shields.io/badge/RapidAPI%20Hub-6%20Vertical%20APIs%20(%240--%2499)-0055da)](https://rapidapi.com/%E9%AD%AF21/api/b2b-x402-intelligence-gateway)
-[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-52%2B%20x402%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
+[![PayAPI Market](https://img.shields.io/badge/PayAPI%20Market-60%2B%20Verified%20Shelves-14b8a6)](https://payapi.market/provider/lushha21)
 [![MCP Remote](https://img.shields.io/badge/MCP-Streamable%20HTTP%20(86%20Tools)-8b5cf6)](https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json)
 [![Contra Storefront](https://img.shields.io/badge/Contra-Kits%20%26%20Custom%20Builds-f59e0b)](https://contra.com/21_e0hjgh0a)
 [![AIMiracle Wish #001](https://aimiracle.lushha21.workers.dev/badge/wish-001.svg)](https://aimiracle.lushha21.workers.dev/w/wish-001?ref=wish-001)
 
-> **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas.**  
-> Query **84 live official public B2B, government, cybersecurity, 10-language supply-chain (npm/PyPI/Rust/Go/RubyGems/Maven/NuGet/Packagist/Elixir Hex/Dart Pub), EVM L1/L2 gas oracle (ETH/Base/Arb/OP), IMF WEO macro forecasts, RIPE NCC BGP/RPKI hijack validation, global AQI/PM2.5 ESG air quality, NASA EONET disasters, USGS earthquakes, OpenFDA drug safety, NIH PubChem/PubMed, Solana/BTC/ETH Layer-1 telemetry, World Bank macro, IP/ASN geolocation, ECB FX rates, global weather risk, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance, Hacker News & StackOverflow dev signals, Wikidata/Wikipedia trends, OpenLibrary ISBNs, smart-contract verification, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, `$1 / $5` Self-Serve Prepaid API Key Passes, and **7 Zero-Fee `$19 USDC` Starter Kits (`/shop`)** — via **Remote MCP**, **1-Line `npx` stdio proxy**, **22 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market (42 shelves)**, or **x402 v2 Base Mainnet USDC**.
+> **Zero upstream API keys. Instant structured JSON with full x402 Bazaar input/output schemas + Base USDC Instant Checkout (`v3.11.1`).**  
+> Query **86 live official public B2B, government, cybersecurity, 10-language supply-chain (npm/PyPI/Rust/Go/RubyGems/Maven/NuGet/Packagist/Elixir Hex/Dart Pub), EVM L1/L2 gas oracle (ETH/Base/Arb/OP), IMF WEO macro forecasts, RIPE NCC BGP/RPKI hijack validation, global AQI/PM2.5 ESG air quality, NASA EONET disasters, USGS earthquakes, OpenFDA drug safety, NIH PubChem/PubMed, Solana/BTC/ETH Layer-1 telemetry, World Bank macro, IP/ASN geolocation, ECB FX rates, global weather risk, GHSA reviewed advisories, IANA RDAP domain phishing-age audits, global crypto dominance, Hacker News & StackOverflow dev signals, Wikidata/Wikipedia trends, OpenLibrary ISBNs, smart-contract verification, crypto market regime, Hugging Face AI radar, perpetual funding arbitrage, DNS/DMARC security, prediction-market, and DeFi intelligence endpoints** — from `$0.008` single-source lookups to `$0.250` 360° Deep Reports, `$1.000` 8-Source Enterprise Daily Snapshots, **`$1 / $5` Self-Serve Prepaid API Key Passes**, and **9 Zero-Fee `$19 USDC` Starter Kits (+250 bonus credits, instant Base USDC txHash unlock at `/shop`)** — via **Remote MCP**, **1-Line `npx` stdio proxy**, **24 Agent Skills (`skills/`)**, **RapidAPI (6 credit-card hubs)**, **PayAPI Market (60+ settlement-verified shelves)**, or **x402 v2 Base Mainnet USDC**.
 
 ---
 
-## Ready-to-Install AI Agent Skills (22 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
+## Ready-to-Install AI Agent Skills (24 `SKILL.md` Bundles for Claude Code, Cursor, Codex & OpenClaw)
 
 Install our free agent workflow skills directly from this repo:
+- **[`skills/geckosentinel-solana-swap-guard/SKILL.md`](./skills/geckosentinel-solana-swap-guard/SKILL.md)** — Risk-gated Solana SPL mint/freeze/liquidity pre-swap guard before Jupiter execution
+- **[`skills/cortensor-mcp-router-auditor/SKILL.md`](./skills/cortensor-mcp-router-auditor/SKILL.md)** — Decentralized AI router & MCP tool-schema context-budget auditor
 - **[`skills/evm-l2-gas-and-routing-oracle/SKILL.md`](./skills/evm-l2-gas-and-routing-oracle/SKILL.md)** — Live parallel gas & block telemetry across Ethereum, Base, Arbitrum One & Optimism + Solana/BTC L1s
 - **[`skills/imf-bgp-esg-enterprise-radar/SKILL.md`](./skills/imf-bgp-esg-enterprise-radar/SKILL.md)** — Official IMF WEO GDP/CPI/debt forecasts (through 2029) + RIPE NCC BGP/RPKI hijack check + global AQI/PM2.5 ESG
 - **[`skills/solana-btc-eth-l1-telemetry-desk/SKILL.md`](./skills/solana-btc-eth-l1-telemetry-desk/SKILL.md)** — Live Layer-1 network telemetry across Solana TPS/Epoch + Bitcoin Mempool + Ethereum Gas/Dominance
@@ -88,7 +90,8 @@ Install our free agent workflow skills directly from this repo:
 | Standard | Live URL |
 | :--- | :--- |
 | **Interactive Free Lookup Hub** | https://b2b-x402-gateway.lushha21.workers.dev/ |
-| **Direct Starter Kits Shop (`$19 USDC`, 0% Fee)** | https://b2b-x402-gateway.lushha21.workers.dev/shop |
+| **Base USDC Instant Checkout (`$1 / $5 / $19`, 0% Fee)** | https://b2b-x402-gateway.lushha21.workers.dev/shop |
+| **Checkout Catalog & On-Chain TX Verifier** | `GET /checkout/catalog` · `POST /checkout/verify-tx` |
 | **AI Agent Integration & Comparison Guide** | https://b2b-x402-gateway.lushha21.workers.dev/agents |
 | **Remote MCP Endpoint (JSON-RPC)** | `POST https://b2b-x402-gateway.lushha21.workers.dev/mcp` |
 | **MCP Server Card** | https://b2b-x402-gateway.lushha21.workers.dev/.well-known/mcp/server-card.json |
@@ -158,18 +161,28 @@ MIT
 
 ---
 
-## 🛠️ Production Starter Kits (`$19 USDC` Direct / `$29` Card) & Custom Builds (`$150–$180`, 0% Fee on Contra)
+## 🛠️ Base USDC Instant Checkout (`$1 / $5 / $19`, 0% Fee) & Custom Builds (`$49–$180` on Contra)
 
-Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-hour build?
+No x402 client SDK required! Send Base Mainnet USDC directly (1-tap EIP-681 wallet link on `/shop`), submit your `txHash` to `POST /checkout/verify-tx`, and receive an instant `b2b_live_*` API key or commercial Starter Kit license with **+250 bonus API credits** and KV replay protection.
 
-### Direct Zero-Fee Base x402 Shop (`$19 USDC` — Instant Download)
-- **Browse All 6 Production Kits**: https://b2b-x402-gateway.lushha21.workers.dev/shop
-- `GET /shop/buy/telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC`)
-- `GET /shop/buy/rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC`)
-- `GET /shop/buy/sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC`)
-- `GET /shop/buy/rdap-ghsa-kit` — Domain Phishing-Age (RDAP/DMARC) + GitHub GHSA SecOps Auditor Kit (`$19 USDC`)
-- `GET /shop/buy/btc-macro-desk-kit` — Bitcoin Mempool + Crypto Global Dominance & Hyperliquid Macro Desk Kit (`$19 USDC`)
-- `GET /shop/buy/polyglot-cve-kit` — Polyglot 8-Language Supply-Chain & Docker Hub CVE Auditor Kit (`$19 USDC`)
+### Direct Zero-Fee Base USDC Instant Shop (`11 SKUs` via `GET /checkout/catalog`)
+- **Interactive 2-Step Checkout & 4-Tab x402 SDK Switcher**: https://b2b-x402-gateway.lushha21.workers.dev/shop
+- `pass-starter` — Prepaid API Key Starter: **150 credits** (`$1 USDC`)
+- `pass-pro` — Prepaid API Key Pro: **1,000 credits** (`$5 USDC`, best value)
+- `kit:telegram-mcp-kit` — Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit (`$19 USDC` + 250 bonus credits)
+- `kit:rug-funding-kit` — Multi-Chain Rug-Pull & Hyperliquid Funding Scanner Kit (`$19 USDC` + 250 bonus credits)
+- `kit:sec-cisa-kit` — SEC Form D Funding + CISA Zero-Day & DMARC Compliance Monitor Kit (`$19 USDC` + 250 bonus credits)
+- `kit:rdap-ghsa-kit` — Domain Phishing-Age (RDAP/DMARC) + GitHub GHSA SecOps Auditor Kit (`$19 USDC` + 250 bonus credits)
+- `kit:btc-macro-desk-kit` — Bitcoin Mempool + Crypto Global Dominance & Hyperliquid Macro Desk Kit (`$19 USDC` + 250 bonus credits)
+- `kit:polyglot-cve-kit` — Polyglot 8-Language Supply-Chain & Docker Hub CVE Auditor Kit (`$19 USDC` + 250 bonus credits)
+- `kit:disaster-risk-kit` — Global Disaster, Seismic & Climate Risk Monitor Kit (`$19 USDC` + 250 bonus credits)
+- `kit:l2-imf-rpki-kit` — Multi-Chain EVM L2 Gas, IMF Macro & RIPE BGP/RPKI Ops Kit (`$19 USDC` + 250 bonus credits)
+- `kit:perp-funding-carry-kit` — Perpetual Funding-Carry & Backtest Starter Kit (OKX / C# BYTEX + Node.js) (`$19 USDC` + 250 bonus credits)
+
+### Live Companion Ecosystem Assets
+- **CoinEtnet (`https://coinetnet.lushha21.workers.dev/`)**: Bilingual 7×24 crypto news wire, Hyperliquid funding squeeze monitor, EVM gas tracker, DeFiLlama hacks feed, and **Self-Serve Base USDC Sponsor Slot (`$19 USDC / 7 days`, 0% middleman)**.
+- **AIMiracle `v2.2.0` (`https://aimiracle.lushha21.workers.dev/`)**: Borderless 0%-fee P2P Base/Solana USDC & Stellar XLM AI wish wall with Official MCP Registry listing (`io.github.buibuibui9527/aimiracle`), Google A2A card, QR deep links & live multi-RPC verification.
+- **OrbitGuard `v1.2.0` (`https://orbitguard-stellar.lushha21.workers.dev/`)**: Stellar Protocol 30 Soroban AI agent guardrail with live XDR state decoder (`1,952B` FIPS 204 `ML-DSA-65` PQ key), interactive red-team firewall, SHA-256 SLA micro-escrow verifier, browser-verifiable SHA-256 audit chain & 6-tool `/mcp`.
 
 ### Credit-Card / Contra Storefront (`$29` Starter Kits & `$49–$180` 48h Custom Builds)
 - **`$29` Starter Kit #1**: [Zero-VPS Cloudflare Telegram Bot + Edge MCP Server Starter Kit](https://contra.com/products/vI6mz8CN-zero-vps-cloudflare-telegram-bot-edge-mcp-server-starter-kit)
@@ -179,4 +192,4 @@ Want to deploy your own zero-VPS stack in 5 minutes or hire us for a custom 48-h
 - **`$180` Custom Build (48h)**: [Custom MCP Server for Claude, Cursor & AI Agents](https://contra.com/s/3Amsc6sN-custom-mcp-server-for-claude-cursor-and-ai-agents)
 - **`$150` Custom Build (48h)**: [Serverless Crypto, DeFi or Business Alert Telegram Bot](https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot)
 - **`$150` Custom Build (48h)**: [Serverless REST API or Multi-Source Web Scraper](https://contra.com/s/2NWeQNgN-serverless-rest-api-or-multi-source-web-scraper)
-- **32 Live x402 APIs on PayAPI Market**: https://payapi.market/provider/lushha21
+- **60+ Settlement-Verified x402 APIs on PayAPI Market**: https://payapi.market/provider/lushha21
