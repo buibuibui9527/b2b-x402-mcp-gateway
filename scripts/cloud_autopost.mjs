@@ -20,6 +20,28 @@ const BSKY_HANDLE = (process.env.BSKY_HANDLE || "").trim();
 const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || "").trim();
 const DRY_RUN_ALL = process.argv.includes("--dry-run-all");
 
+const toFiniteInt = (val) => {
+  if (typeof val === "number") return Number.isInteger(val) && val >= 0 ? val : null;
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return null;
+    const n = Number(trimmed);
+    return Number.isInteger(n) && n >= 0 ? n : null;
+  }
+  return null;
+};
+
+const toFiniteNumber = (val) => {
+  if (typeof val === "number") return Number.isFinite(val) ? val : null;
+  if (typeof val === "string") {
+    const trimmed = val.trim();
+    if (!trimmed) return null;
+    const n = Number(trimmed);
+    return Number.isFinite(n) ? n : null;
+  }
+  return null;
+};
+
 const fmtCountPrefix = (count, noun = "zero-key APIs") =>
   Number.isFinite(count) ? `${count} ${noun}` : noun;
 
@@ -111,8 +133,8 @@ const ROTATION = [
     format: (d, count) => {
       const top = (d.topExtremeFunding || d.items || [])[0];
       const coin = top?.coin || top?.symbol || "perps";
-      const apr = top?.annualizedPct ?? top?.fundingAnnualizedPct;
-      const signal = apr != null && Number.isFinite(Number(apr)) ? `${coin} at ${apr}% APR` : `live ${coin} funding spreads`;
+      const apr = toFiniteNumber(top?.annualizedPct ?? top?.fundingAnnualizedPct);
+      const signal = apr !== null ? `${coin} at ${apr}% APR` : `live ${coin} funding spreads`;
       return `Live Hyperliquid funding radar: ${signal}.\n\nQuery ${fmtCountPrefix(count, "zero-key DeFi & B2B APIs")} via MCP, PayAPI, or $1/$5 prepaid keys.\n\nGrab 9 Zero-VPS Starter Kits ($19 Base USDC · instant txHash unlock):`;
     },
   },
@@ -121,9 +143,9 @@ const ROTATION = [
     ctaUrl: `${GATEWAY}/shop?product=kit%3Arug-funding-kit#checkout`,
     ctaLabel: "Multi-Chain Rug-Pull & Funding Scanner Kit ($19 Base USDC Instant Unlock)",
     format: (d, count) => {
-      const score = d.riskScore ?? d.score;
+      const score = toFiniteNumber(d.riskScore ?? d.score);
       const level = d.riskLevel ?? "audited";
-      const badge = score != null && Number.isFinite(Number(score)) ? ` (${score}/100 ${level})` : "";
+      const badge = score !== null ? ` (${score}/100 ${level})` : "";
       return `Zero-key Solana + EVM rug-pull audit: live RugCheck + GoPlus + DexScreener scoring${badge} in <300ms.\n\n${fmtCountPrefix(count, "live APIs")} via MCP & PayAPI.\n\nUnlock the turnkey Scanner Kit ($19 Base USDC + 250 bonus credits):`;
     },
   },
@@ -134,8 +156,8 @@ const ROTATION = [
     format: (d) => {
       const top = (d.topExtremeFunding || d.items || [])[0];
       const coin = top?.coin || top?.symbol || "BTC/ETH/SOL";
-      const apr = top?.annualizedPct ?? top?.fundingAnnualizedPct;
-      const fundingText = apr != null && Number.isFinite(Number(apr)) ? `${coin} perp funding at ${apr}% APR` : `live ${coin} perp funding`;
+      const apr = toFiniteNumber(top?.annualizedPct ?? top?.fundingAnnualizedPct);
+      const fundingText = apr !== null ? `${coin} perp funding at ${apr}% APR` : `live ${coin} perp funding`;
       return `Funding squeeze watch on CoinEtnet: ${fundingText} + live EVM gas & DeFiLlama exploit wire.\n\nWant your protocol pinned on our header for 7 days? Self-serve $19 Base USDC Sponsor Slot (0% fee):`;
     },
   },
@@ -145,8 +167,8 @@ const ROTATION = [
     ctaLabel: "SEC Form D + CISA Zero-Day Monitor Kit ($19 Base USDC / $29 Card)",
     format: (d, count) => {
       const pkg = d.package || "langchain";
-      const cves = d.vulnerabilityCount ?? d.cveCount;
-      const adv = cves != null && Number.isFinite(Number(cves)) ? ` (${cves} advisories tracked)` : "";
+      const cves = toFiniteInt(d.vulnerabilityCount ?? d.cveCount);
+      const adv = cves !== null ? ` (${cves} advisories tracked)` : "";
       return `B2B SecOps check: ${pkg} scanned via deps.dev + OSV.dev${adv} + live CISA zero-days & SEC Form D.\n\n${fmtCountPrefix(count, "zero-key APIs")} live.\n\nInstant Base USDC unlock ($19 + 250 bonus credits) on /shop:`;
     },
   },
@@ -177,8 +199,8 @@ const ROTATION = [
     ctaLabel: "Custom Serverless Signal Bot ($150 · 48h · 0% Fee on Contra)",
     format: (d, count) => {
       const regime = d.regime || d.marketRegime || "Live";
-      const fg = d.fearGreed?.value ?? d.fearGreedIndex;
-      const fgNote = fg != null && Number.isFinite(Number(fg)) ? ` (Fear & Greed: ${fg})` : "";
+      const fg = toFiniteNumber(d.fearGreed?.value ?? d.fearGreedIndex);
+      const fgNote = fg !== null ? ` (Fear & Greed: ${fg})` : "";
       return `Crypto macro regime snapshot: ${regime}${fgNote} combining BTC mempool fees, Hyperliquid OI & DeFiLlama TVL.\n\n${fmtCountPrefix(count, "zero-key APIs")} live via MCP + PayAPI + 6 RapidAPI hubs.\n\nCustom Telegram alert bot ($150 · 48h):`;
     },
   },
@@ -188,8 +210,8 @@ const ROTATION = [
     ctaLabel: "Add Your Public API or Data Source to MCP & x402 Gateway ($49 · 48h)",
     format: (d, count) => {
       const repo = d.repo || d.repository || "open-source repos";
-      const score = d.healthScore ?? d.score;
-      const scoreText = score != null && Number.isFinite(Number(score)) ? `scored ${score}` : "audited live";
+      const score = toFiniteNumber(d.healthScore ?? d.score);
+      const scoreText = score !== null ? `scored ${score}` : "audited live";
       const apiNote = Number.isFinite(count) ? ` (${count} APIs live)` : "";
       return `Live supply-chain check: ${repo} ${scoreText} via deps.dev + OSV.dev${apiNote}.\n\nWant your own public API or dataset wrapped into a live MCP tool + x402 REST endpoint in 48h for $49 flat?`;
     },
@@ -201,8 +223,8 @@ const ROTATION = [
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const dom = it.domain || "openai.com";
-      const age = it.ageDays;
-      const ageText = age != null && Number.isFinite(Number(age)) ? `age ${age}d` : "live domain-age check";
+      const age = toFiniteInt(it.ageDays);
+      const ageText = age !== null ? `age ${age}d` : "live domain-age check";
       return `Zero-key SecOps check: ${dom} ${ageText} via IANA RDAP + live GitHub GHSA advisories.\n\n${fmtCountPrefix(count, "live APIs")} + 24 MCP skills.\n\nInstant Base USDC unlock ($19 + 250 bonus credits) on /shop:`;
     },
   },
@@ -212,9 +234,9 @@ const ROTATION = [
     ctaLabel: "Bitcoin Mempool + Crypto Global Dominance Macro Desk Kit ($19 USDC)",
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
-      const btc = it.dominancePct?.btc;
+      const btc = toFiniteNumber(it.dominancePct?.btc);
       const regime = it.dominanceRegime && it.dominanceRegime !== "UNKNOWN" ? it.dominanceRegime : null;
-      const domText = btc != null && Number.isFinite(Number(btc)) ? `BTC ${btc}%${regime ? ` (${regime})` : ""}` : "live BTC dominance";
+      const domText = btc !== null ? `BTC ${btc}%${regime ? ` (${regime})` : ""}` : "live BTC dominance";
       return `Live crypto dominance pulse: ${domText} + real-time BTC mempool fees & Hyperliquid funding APR.\n\n${fmtCountPrefix(count, "zero-key APIs")} live.\n\nSelf-host the full Macro Desk Kit ($19 Base USDC instant unlock):`;
     },
   },
@@ -245,8 +267,8 @@ const ROTATION = [
     format: (d, count) => {
       const it = (d.items || [])[0] || {};
       const ch = it.name || "Optimism/Base";
-      const gwei = it.gasPriceGwei;
-      const gasText = gwei != null && Number.isFinite(Number(gwei)) ? `${ch} (${gwei} gwei)` : `${ch}`;
+      const gwei = toFiniteNumber(it.gasPriceGwei);
+      const gasText = gwei !== null ? `${ch} (${gwei} gwei)` : `${ch}`;
       return `Live EVM L2 Gas Oracle: cheapest right now is ${gasText} + official IMF macro forecasts & RIPE BGP/RPKI hijack guard.\n\n${fmtCountPrefix(count, "APIs")} + 9 Starter Kits ($19 Base USDC instant unlock):`;
     },
   },
@@ -388,11 +410,6 @@ async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
   return postData;
 }
 
-const toFiniteInt = (val) => {
-  const n = Number(val);
-  return Number.isFinite(n) && n >= 0 ? n : null;
-};
-
 const toVersionTag = (val) =>
   typeof val === "string" && val.trim() ? `v${val.trim().replace(/^v/i, "")}` : null;
 
@@ -416,17 +433,7 @@ async function fetchTextSafe(url) {
   }
 }
 
-async function fetchTelemetry() {
-  const [health, analytics, amStatsRes, ogHealthRes, ogTrackRes, ceHealthRes, ceSitemapTxt] = await Promise.all([
-    fetchJsonSafe(`${GATEWAY}/health`),
-    fetchJsonSafe(`${GATEWAY}/analytics`),
-    fetchJsonSafe(`${AIMIRACLE_URL}/api/v1/stats`),
-    fetchJsonSafe(`${ORBITGUARD_URL}/health`),
-    fetchJsonSafe(`${ORBITGUARD_URL}/api/track-record`),
-    fetchJsonSafe(`${COINETNET_URL}/health`),
-    fetchTextSafe(`${COINETNET_URL}/sitemap.xml`),
-  ]);
-
+function buildTelemetry({ health, analytics, amStatsRes, ogHealthRes, ogTrackRes, ceHealthRes, ceSitemapTxt }) {
   const rawCount =
     health?.serviceCount ??
     health?.paidEndpoints ??
@@ -449,7 +456,7 @@ async function fetchTelemetry() {
     ver: toVersionTag(amStatsRes?.version || amRaw?.version),
   };
 
-  const cePageCount = ceSitemapTxt ? (ceSitemapTxt.match(/<loc>/g) || []).length : 0;
+  const cePageCount = typeof ceSitemapTxt === "string" ? (ceSitemapTxt.match(/<loc>/g) || []).length : 0;
   const ce = {
     ver: toVersionTag(ceHealthRes?.version),
     pages: cePageCount > 0 ? cePageCount : null,
@@ -465,20 +472,102 @@ async function fetchTelemetry() {
   return { count, gwVer, stats, amStats, ce, og };
 }
 
+async function fetchTelemetry() {
+  const [health, analytics, amStatsRes, ogHealthRes, ogTrackRes, ceHealthRes, ceSitemapTxt] = await Promise.all([
+    fetchJsonSafe(`${GATEWAY}/health`),
+    fetchJsonSafe(`${GATEWAY}/analytics`),
+    fetchJsonSafe(`${AIMIRACLE_URL}/api/v1/stats`),
+    fetchJsonSafe(`${ORBITGUARD_URL}/health`),
+    fetchJsonSafe(`${ORBITGUARD_URL}/api/track-record`),
+    fetchJsonSafe(`${COINETNET_URL}/health`),
+    fetchTextSafe(`${COINETNET_URL}/sitemap.xml`),
+  ]);
+  return buildTelemetry({ health, analytics, amStatsRes, ogHealthRes, ogTrackRes, ceHealthRes, ceSitemapTxt });
+}
+
 function resolveLabel(label, ctx) {
   return typeof label === "function" ? label(ctx) : label;
 }
 
-function validateRenderedSlot(tag, text, label, url, failures) {
-  const badToken = /\b(null|undefined|NaN)\b/.test(`${text} ${label}`);
-  if (!text || text.length > 295 || !label || !url.startsWith("https://") || badToken) {
-    failures.push(`${tag} invalid: len=${text?.length}, badToken=${badToken}, url=${url}, text=${text}`);
+function validateRenderedSlot(tag, text, label, url, failures, { forbidZeroCounts = false } = {}) {
+  const combined = `${text} ${label}`;
+  const badToken = /\b(null|undefined|NaN)\b/.test(combined);
+  const badZeroCount =
+    forbidZeroCounts &&
+    /\b0(-API|\s+(live\s+|zero-key\s+|official\s+)?APIs|\s+402\s+hits|\+\s*MCP|\s+verified\s+pages|\s+open\s+data\s+feeds|\s+active\s+wishes|\s+viral\s+heat|\+\s*cheers)\b/i.test(
+      combined
+    );
+  if (!text || text.length > 295 || !label || !url.startsWith("https://") || badToken || badZeroCount) {
+    failures.push(`${tag} invalid: len=${text?.length}, badToken=${badToken}, badZeroCount=${badZeroCount}, url=${url}, text=${text}`);
+  }
+}
+
+function runParserUnitChecks(failures) {
+  const rejectCases = [null, undefined, "", "   ", false, true, [], {}, -1, 1.5, NaN, Infinity, "abc"];
+  for (const v of rejectCases) {
+    if (toFiniteInt(v) !== null) failures.push(`toFiniteInt(${JSON.stringify(v)}) returned ${toFiniteInt(v)} instead of null`);
+  }
+  if (toFiniteInt(0) !== 0 || toFiniteInt("0") !== 0 || toFiniteInt(86) !== 86 || toFiniteInt(" 42 ") !== 42) {
+    failures.push("toFiniteInt failed to preserve real numeric zero or positive integers");
+  }
+  if (toFiniteNumber(null) !== null || toFiniteNumber("") !== null || toFiniteNumber(false) !== null || toFiniteNumber([]) !== null || toFiniteNumber(0) !== 0 || toFiniteNumber("-12.5") !== -12.5) {
+    failures.push("toFiniteNumber failed strict coercion checks");
+  }
+
+  // Verify buildTelemetry produces strict null (not 0) on failed/malformed fetches
+  const failedPayloads = [
+    { health: null, analytics: null, amStatsRes: null, ogHealthRes: null, ogTrackRes: null, ceHealthRes: null, ceSitemapTxt: null },
+    {
+      health: { serviceCount: "", version: "" },
+      analytics: { totals: { hit_402: false, mcp_call: null } },
+      amStatsRes: { version: null, stats: { totalWishesCount: "", totalCheers: false, totalHeat: [], totalGrantedUsd: null } },
+      ogHealthRes: { version: "" },
+      ogTrackRes: { totalRuns: false, chainValid: true },
+      ceHealthRes: { version: null },
+      ceSitemapTxt: "",
+    },
+  ];
+  for (const [idx, raw] of failedPayloads.entries()) {
+    const parsed = buildTelemetry(raw);
+    const mustBeNull = [
+      ["count", parsed.count],
+      ["gwVer", parsed.gwVer],
+      ["stats.hit402", parsed.stats.hit402],
+      ["stats.mcpCalls", parsed.stats.mcpCalls],
+      ["amStats.ver", parsed.amStats.ver],
+      ["amStats.totalWishesCount", parsed.amStats.totalWishesCount],
+      ["amStats.totalCheers", parsed.amStats.totalCheers],
+      ["amStats.totalHeat", parsed.amStats.totalHeat],
+      ["amStats.totalGrantedUsd", parsed.amStats.totalGrantedUsd],
+      ["ce.ver", parsed.ce.ver],
+      ["ce.pages", parsed.ce.pages],
+      ["og.ver", parsed.og.ver],
+      ["og.receipts", parsed.og.receipts],
+    ];
+    for (const [k, v] of mustBeNull) {
+      if (v !== null) failures.push(`buildTelemetry(failedPayloads[${idx}]).${k} = ${JSON.stringify(v)} (expected null)`);
+    }
+  }
+  // Verify buildTelemetry preserves genuine numeric 0 (e.g. totalGrantedUsd: 0)
+  const zeroCheck = buildTelemetry({
+    health: { serviceCount: 0 },
+    analytics: { totals: { hit_402: 0, mcp_call: 0 } },
+    amStatsRes: { stats: { totalWishesCount: 0, totalCheers: 0, totalHeat: 0, totalGrantedUsd: 0 } },
+    ogHealthRes: null,
+    ogTrackRes: null,
+    ceHealthRes: null,
+    ceSitemapTxt: null,
+  });
+  if (zeroCheck.count !== 0 || zeroCheck.stats.hit402 !== 0 || zeroCheck.amStats.totalGrantedUsd !== 0) {
+    failures.push(`buildTelemetry failed to preserve genuine numeric 0: ${JSON.stringify(zeroCheck)}`);
   }
 }
 
 async function runDryRunAll(telemetry) {
   const failures = [];
   let checked = 0;
+
+  runParserUnitChecks(failures);
 
   const previewCache = new Map();
   for (const item of ROTATION) {
@@ -488,45 +577,46 @@ async function runDryRunAll(telemetry) {
     }
   }
 
-  const checkSuite = (labelPrefix, t, useEmptyPreviews) => {
+  const checkSuite = (labelPrefix, t, useEmptyPreviews, opts = {}) => {
     const { count, gwVer, stats, amStats, ce, og } = t;
     for (const [i, item] of FLAGSHIP_ROTATION.entries()) {
       const text = item.format({ count, gwVer, stats, amStats, ce, og });
       const label = resolveLabel(item.ctaLabel, { count, gwVer, stats, amStats, ce, og });
       checked++;
-      validateRenderedSlot(`${labelPrefix}:FLAGSHIP[${i}](${item.id})`, text, label, item.ctaUrl, failures);
+      validateRenderedSlot(`${labelPrefix}:FLAGSHIP[${i}](${item.id})`, text, label, item.ctaUrl, failures, opts);
     }
     for (const [i, item] of ROTATION.entries()) {
       const preview = useEmptyPreviews ? {} : previewCache.get(item.slug);
       const text = item.format(preview, count, stats, gwVer, og);
       const label = resolveLabel(item.ctaLabel, { count, gwVer, stats, amStats, ce, og });
       checked++;
-      validateRenderedSlot(`${labelPrefix}:ROTATION[${i}](${item.slug})`, text, label, item.ctaUrl, failures);
+      validateRenderedSlot(`${labelPrefix}:ROTATION[${i}](${item.slug})`, text, label, item.ctaUrl, failures, opts);
     }
     for (const [i, item] of AIMIRACLE_ROTATION.entries()) {
       const text = item.format(amStats);
       const label = resolveLabel(item.ctaLabel, amStats);
       checked++;
-      validateRenderedSlot(`${labelPrefix}:AIMIRACLE[${i}]`, text, label, item.ctaUrl, failures);
+      validateRenderedSlot(`${labelPrefix}:AIMIRACLE[${i}]`, text, label, item.ctaUrl, failures, opts);
     }
   };
 
   // 1) Live telemetry pass
   checkSuite("LIVE", telemetry, false);
 
-  // 2) Simulated total fetch-failure pass (ensures zero stale fallback versions/counts & zero null/undefined leaks)
-  const emptyTelemetry = {
-    count: null,
-    gwVer: null,
-    stats: { hit402: null, mcpCalls: null },
-    amStats: { totalWishesCount: null, totalCheers: null, totalHeat: null, totalGrantedUsd: null, ver: null },
-    ce: { ver: null, pages: null },
-    og: { ver: null, pqKey: "1,952B", receipts: null },
-  };
-  checkSuite("FALLBACK_OMIT", emptyTelemetry, true);
+  // 2) Simulated total fetch-failure pass through real buildTelemetry() parser
+  const failedTelemetry = buildTelemetry({
+    health: null,
+    analytics: null,
+    amStatsRes: null,
+    ogHealthRes: null,
+    ogTrackRes: null,
+    ceHealthRes: null,
+    ceSitemapTxt: null,
+  });
+  checkSuite("FALLBACK_OMIT", failedTelemetry, true, { forbidZeroCounts: true });
 
   console.log(
-    `DRY-RUN-ALL COMPLETE: checked=${checked} slots (28 live + 28 fallback-omission) | failures=${failures.length}`
+    `DRY-RUN-ALL COMPLETE: checked=${checked} slots (28 live + 28 real-parser fallback-omission + parser unit checks) | failures=${failures.length}`
   );
   if (failures.length > 0) {
     console.error("FAILURES:\n" + failures.join("\n"));
