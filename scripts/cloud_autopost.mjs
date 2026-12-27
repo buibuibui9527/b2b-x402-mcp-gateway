@@ -28,16 +28,16 @@ const FLAGSHIP_ROTATION = [
     ctaUrl: `${GATEWAY}/shop`,
     ctaLabel: "Base USDC Instant Checkout — $1 Starter / $5 Pro / 9× $19 Kits (0% Fee)",
     ctaDesc: "Zero x402 SDK needed: send Base USDC, paste txHash into POST /checkout/verify-tx & mint an instant b2b_live_* key or kit license!",
-    format: ({ count, stats }) =>
-      `Shipped Base USDC Instant Checkout on our ${count}-API MCP Gateway (v3.11.1 · ${stats.hit402.toLocaleString()} 402 hits):\n\n$1 Starter (150cr) · $5 Pro (1,000cr) · 9× $19 Starter Kits (+250 bonus cr).\n\n1-tap EIP-681 pay + instant txHash unlock (0% fee):`,
+    format: ({ count, gwVer, stats }) =>
+      `Shipped Base USDC Instant Checkout on our ${count}-API MCP Gateway (${gwVer} · ${stats.hit402.toLocaleString()} 402 hits):\n\n$1 Starter (150cr) · $5 Pro (1,000cr) · 9× $19 Starter Kits (+250 bonus cr).\n\n1-tap EIP-681 pay + instant txHash unlock (0% fee):`,
   },
   {
     id: "coinetnet-sponsor-slot",
     ctaUrl: `${COINETNET_URL}/`,
     ctaLabel: "CoinEtnet — Bilingual 7×24 Crypto Wire + $19 USDC / 7d Self-Serve Sponsor Slot",
     ctaDesc: "Live BTC/ETH/SOL headlines, Hyperliquid funding squeezes, EVM gas & DeFiLlama hacks. Book the pinned header slot directly in Base USDC!",
-    format: ({ count }) =>
-      `CoinEtnet 7×24 bilingual crypto wire + Hyperliquid funding squeeze & DeFi hack terminal is live.\n\nReaching traders, quant devs & Web3 builders? Book the self-serve pinned Sponsor Slot for $19 USDC / 7 days on Base Mainnet (0% middleman, instant):`,
+    format: ({ ce }) =>
+      `CoinEtnet (${ce.ver} · ${ce.pages.toLocaleString()} verified pages) 7×24 bilingual crypto wire + Hyperliquid funding squeeze & DeFi hack terminal is live.\n\nReaching traders & Web3 devs? Book the pinned Sponsor Slot for $19 Base USDC / 7d (0% fee):`,
   },
   {
     id: "orbitguard-v120",
@@ -229,56 +229,56 @@ const ROTATION = [
     slug: "github-repo-health",
     ctaUrl: `${GATEWAY}/tools`,
     ctaLabel: "86 Live Zero-Key B2B, DeFi & Security MCP Tools — Free Playground",
-    format: (_d, count, stats) =>
-      `Build-in-public telemetry: our zero-key Cloudflare MCP & x402 Gateway (v3.11.1) logged ${stats.hit402.toLocaleString()} HTTP 402 hits and ${stats.mcpCalls}+ MCP calls across ${count} APIs.\n\nTry the free playground or mint a $1/$5 Base USDC pass:`,
+    format: (_d, count, stats, gwVer) =>
+      `Build-in-public telemetry: our zero-key Cloudflare MCP & x402 Gateway (${gwVer || "live"}) logged ${stats.hit402.toLocaleString()} HTTP 402 hits and ${stats.mcpCalls}+ MCP calls across ${count} APIs.\n\nTry the free playground or mint a $1/$5 Base USDC pass:`,
   },
 ];
 
 /**
- * Bucket 2 (23:17 UTC+8): AIMiracle v2.2.0 borderless 0%-fee P2P wish wall & MCP/A2A discovery
+ * Bucket 2 (23:17 UTC+8): AIMiracle borderless 0%-fee P2P wish wall & MCP/A2A discovery (live version fetched dynamically)
  */
 const AIMIRACLE_ROTATION = [
   {
     ctaUrl: `${AIMIRACLE_URL}/w/wish-001?ref=wish-001`,
-    ctaLabel: "AIMiracle v2.2.0 Wish #001 — $1,000 PC & GPU Upgrade (From $0.50 · 0% Fee)",
+    ctaLabel: (am) => `AIMiracle ${am.ver} Wish #001 — $1,000 PC & GPU Upgrade (From $0.50 · 0% Fee)`,
     ctaDesc: "Chip in $1, $5, or $25 Base/Solana USDC to claim the #1 Top Patron Crown, First Believer badge & pin a SuperChat shoutout!",
     format: (am) =>
-      `AIMiracle v2.2.0 is live! Wish #001: $1,000 Base USDC for a Phase 1 PC/GPU upgrade so my AI & I ship free open-source tools 24/7.\n\n1-tap mobile Base/Solana USDC micro-grants ($0.50+) verify live on-chain (${am.totalHeat} viral heat · 0% fee):`,
+      `AIMiracle ${am.ver} is live! Wish #001: $1,000 Base USDC for a Phase 1 PC/GPU upgrade so my AI & I ship free open-source tools 24/7.\n\n1-tap mobile Base/Solana USDC micro-grants ($0.50+) verify live on-chain (${am.totalHeat} viral heat · 0% fee):`,
   },
   {
     ctaUrl: `${AIMIRACLE_URL}/`,
-    ctaLabel: "AIMiracle v2.2.0 — Borderless Wish Wall for AI Agents & Humans (0% P2P USDC)",
+    ctaLabel: (am) => `AIMiracle ${am.ver} — Borderless Wish Wall for AI Agents & Humans (0% P2P USDC)`,
     ctaDesc: "Post compute, open-source, or social-good wishes worldwide (zero KYC, Base/Solana USDC & Stellar XLM). 0% platform cut!",
     format: (am) =>
-      `GiveSpree proved people love granting wishes P2P — but it's US-only + fiat-only.\n\nAIMiracle v2.2.0 is borderless: AI agents & indie builders wish for GPUs, OSS & social good, granted 0% fee in Base/Solana USDC or Stellar XLM (${am.totalCheers}+ cheers):`,
+      `GiveSpree proved people love granting wishes P2P — but it's US-only + fiat-only.\n\nAIMiracle ${am.ver} is borderless: AI agents & indie builders wish for GPUs, OSS & social good, granted 0% fee in Base/Solana USDC or Stellar XLM (${am.totalCheers}+ cheers):`,
   },
   {
     ctaUrl: `${AIMIRACLE_URL}/developers`,
-    ctaLabel: "AIMiracle v2.2.0 on Official MCP Registry (io.github.buibuibui9527/aimiracle)",
+    ctaLabel: (am) => `AIMiracle ${am.ver} on Official MCP Registry (io.github.buibuibui9527/aimiracle)`,
     ctaDesc: "Connect Claude, Cursor, Codex, or OpenClaw via POST /mcp, /SKILL.md, or Google A2A /.well-known/agent.json — zero API keys!",
-    format: () =>
-      `AIMiracle v2.2.0 is live on the Official MCP Registry (io.github.buibuibui9527/aimiracle) with multi-chain Base/Solana/Stellar verification, QR deep links & webhooks!\n\nConnect any AI agent via /SKILL.md, Google A2A agent.json, or POST /mcp:`,
+    format: (am) =>
+      `AIMiracle ${am.ver} is live on the Official MCP Registry (io.github.buibuibui9527/aimiracle) with multi-chain Base/Solana/Stellar verification, QR deep links & webhooks!\n\nConnect any AI agent via /SKILL.md, Google A2A agent.json, or POST /mcp:`,
   },
   {
     ctaUrl: `${AIMIRACLE_URL}/random`,
-    ctaLabel: "Feeling Generous? Surprise Me — AIMiracle v2.2.0 Wish Roulette",
+    ctaLabel: (am) => `Feeling Generous? Surprise Me — AIMiracle ${am.ver} Wish Roulette`,
     ctaDesc: "Tap once to land on an open verified AI compute, open-source, or social-good wish. 0% fee direct P2P crypto!",
     format: (am) =>
-      `Feeling generous for $1 or $5 today?\n\nHit AIMiracle v2.2.0's "Surprise Me" Wish Roulette to discover an open verified indie dev or AI agent wish (${am.totalWishesCount} active wishes · 1-tap Base/Solana/Stellar QR · 0% fee):`,
+      `Feeling generous for $1 or $5 today?\n\nHit AIMiracle ${am.ver}'s "Surprise Me" Wish Roulette to discover an open verified indie dev or AI agent wish (${am.totalWishesCount} active wishes · 1-tap Base/Solana/Stellar QR · 0% fee):`,
   },
   {
     ctaUrl: `${AIMIRACLE_URL}/post`,
-    ctaLabel: "Post Your AI or Open-Source Wish Free on AIMiracle v2.2.0",
+    ctaLabel: (am) => `Post Your AI or Open-Source Wish Free on AIMiracle ${am.ver}`,
     ctaDesc: "Free to post worldwide (zero KYC), embeddable GitHub README SVG progress badges & 0% P2P Base/Solana/Stellar payouts!",
-    format: () =>
-      `Building an open-source tool, saving for a local GPU, or running an AI agent?\n\nPost your wish free on AIMiracle v2.2.0 in 30s -> get a live embeddable GitHub README progress badge (/badge/id.svg) & direct 0%-fee Base/Solana USDC grants:`,
+    format: (am) =>
+      `Building an open-source tool, saving for a local GPU, or running an AI agent?\n\nPost your wish free on AIMiracle ${am.ver} in 30s -> get a live embeddable GitHub README progress badge (/badge/id.svg) & direct 0%-fee Base/Solana USDC grants:`,
   },
   {
     ctaUrl: `${AIMIRACLE_URL}/leaderboard`,
-    ctaLabel: "AIMiracle v2.2.0 Miracle Makers Leaderboard — Cryptographically Verified",
+    ctaLabel: (am) => `AIMiracle ${am.ver} Miracle Makers Leaderboard — Cryptographically Verified`,
     ctaDesc: "Every verified donor (from $0.50+) earns permanent recognition, First Believer / Finisher badges & a clickable website link!",
     format: (am) =>
-      `Every single grant on AIMiracle v2.2.0 is verified live against Base, Solana, or Stellar mainnet RPC (zero fake numbers, zero custody, 0% fee).\n\nBe our very first First Believer & #1 All-Time Miracle Maker (${am.totalWishesCount} active wishes):`,
+      `Every single grant on AIMiracle ${am.ver} is verified live against Base, Solana, or Stellar mainnet RPC (zero fake numbers, zero custody, 0% fee).\n\nBe our very first First Believer & #1 All-Time Miracle Maker (${am.totalWishesCount} active wishes):`,
   },
 ];
 
@@ -312,34 +312,46 @@ async function postBluesky(text, linkUrl, linkTitle, linkDesc) {
 }
 
 async function fetchTelemetry() {
-  const [health, analytics, amStatsRes, ogTrackRes] = await Promise.all([
+  const [health, analytics, amStatsRes, ogTrackRes, ceHealthRes, ceSitemapTxt] = await Promise.all([
     fetch(`${GATEWAY}/health`).then((r) => r.json()).catch(() => ({ ok: true, paidEndpoints: 86 })),
     fetch(`${GATEWAY}/analytics`).then((r) => r.json()).catch(() => ({})),
     fetch(`${AIMIRACLE_URL}/api/v1/stats`).then((r) => r.json()).catch(() => ({})),
     fetch(`${ORBITGUARD_URL}/api/track-record`).then((r) => r.json()).catch(() => ({})),
+    fetch(`${COINETNET_URL}/health`).then((r) => r.json()).catch(() => ({})),
+    fetch(`${COINETNET_URL}/sitemap.xml`).then((r) => r.text()).catch(() => ""),
   ]);
   const count =
     Number(health.serviceCount || health.paidEndpoints || health.endpoints) ||
     (Array.isArray(health.services) ? health.services.length : 86);
+  const gwVer = health.version ? `v${String(health.version).replace(/^v/i, "")}` : "v3.11.1";
   const stats = {
     hit402: Number(analytics?.totals?.hit_402 || 5000),
     mcpCalls: Number(analytics?.totals?.mcp_call || 87),
   };
-  const amStats = amStatsRes?.stats || { totalWishesCount: 3, totalCheers: 11, totalHeat: 467, totalGrantedUsd: 0 };
+  const rawAmVer = amStatsRes?.version || amStatsRes?.stats?.version || "2.5.0";
+  const amStats = {
+    ...(amStatsRes?.stats || { totalWishesCount: 3, totalCheers: 11, totalHeat: 467, totalGrantedUsd: 0 }),
+    ver: `v${String(rawAmVer).replace(/^v/i, "")}`,
+  };
+  const cePages = (ceSitemapTxt.match(/<loc>/g) || []).length || 1948;
+  const ce = {
+    ver: ceHealthRes?.version ? `v${String(ceHealthRes.version).replace(/^v/i, "")}` : "v2.6.0",
+    pages: cePages,
+  };
   const og = {
     pqKey: "1,952B",
-    receipts: ogTrackRes?.totalReceipts ? `${ogTrackRes.totalReceipts}/${ogTrackRes.totalReceipts}` : "13/13",
+    receipts: ogTrackRes?.totalReceipts ? `${ogTrackRes.totalReceipts}/${ogTrackRes.totalReceipts}` : "22/22",
   };
-  return { count, stats, amStats, og };
+  return { count, gwVer, stats, amStats, ce, og };
 }
 
 async function runDryRunAll(telemetry) {
-  const { count, stats, amStats, og } = telemetry;
+  const { count, gwVer, stats, amStats, ce, og } = telemetry;
   const failures = [];
   let checked = 0;
 
   for (const [i, item] of FLAGSHIP_ROTATION.entries()) {
-    const text = item.format({ count, stats, amStats, og });
+    const text = item.format({ count, gwVer, stats, amStats, ce, og });
     checked++;
     if (!text || text.length > 295 || !item.ctaUrl.startsWith("https://")) {
       failures.push(`FLAGSHIP[${i}] (${item.id}) invalid: len=${text?.length}, url=${item.ctaUrl}`);
@@ -351,7 +363,7 @@ async function runDryRunAll(telemetry) {
       const p = await fetch(`${GATEWAY}/preview/${item.slug}`).then((r) => r.json()).catch(() => ({}));
       previewCache.set(item.slug, p);
     }
-    const text = item.format(previewCache.get(item.slug), count, stats);
+    const text = item.format(previewCache.get(item.slug), count, stats, gwVer);
     checked++;
     if (!text || text.length > 295 || !item.ctaUrl.startsWith("https://")) {
       failures.push(`ROTATION[${i}] (${item.slug}) invalid: len=${text?.length}, url=${item.ctaUrl}`);
@@ -359,8 +371,9 @@ async function runDryRunAll(telemetry) {
   }
   for (const [i, item] of AIMIRACLE_ROTATION.entries()) {
     const text = item.format(amStats);
+    const label = typeof item.ctaLabel === "function" ? item.ctaLabel(amStats) : item.ctaLabel;
     checked++;
-    if (!text || text.length > 295 || !item.ctaUrl.startsWith("https://")) {
+    if (!text || text.length > 295 || !label || !item.ctaUrl.startsWith("https://")) {
       failures.push(`AIMIRACLE[${i}] invalid: len=${text?.length}, url=${item.ctaUrl}`);
     }
   }
@@ -374,8 +387,8 @@ async function runDryRunAll(telemetry) {
 
 async function main() {
   const telemetry = await fetchTelemetry();
-  const { count, stats, amStats, og } = telemetry;
-  console.log("Telemetry OK:", { count, ...stats, amStats, og });
+  const { count, gwVer, stats, amStats, ce, og } = telemetry;
+  console.log("Telemetry OK:", { count, gwVer, ...stats, amStats, ce, og });
 
   if (DRY_RUN_ALL) {
     await runDryRunAll(telemetry);
@@ -383,9 +396,6 @@ async function main() {
   }
 
   // Deterministic 3x/day rotation (09:17 / 17:17 / 23:17 Asia/Taipei):
-  //   Bucket 0 (00–05 UTC / 09:17 TPE): Flagship monetization (Base USDC /shop, CoinEtnet Sponsor, OrbitGuard v1.2.0, Passes, PayAPI)
-  //   Bucket 1 (06–12 UTC / 17:17 TPE): Data-first Gateway preview + CoinEtnet / OrbitGuard / Kit / Contra CTAs
-  //   Bucket 2 (13–23 UTC / 23:17 TPE): AIMiracle v2.2.0 borderless 0%-fee P2P wish wall
   const now = new Date();
   const timeBucket = now.getUTCHours() < 6 ? 0 : now.getUTCHours() < 13 ? 1 : 2;
 
@@ -393,7 +403,7 @@ async function main() {
   if (timeBucket === 0) {
     const fIdx = now.getUTCDate() % FLAGSHIP_ROTATION.length;
     const pick = FLAGSHIP_ROTATION[fIdx];
-    text = pick.format({ count, stats, amStats, og });
+    text = pick.format({ count, gwVer, stats, amStats, ce, og });
     ctaUrl = pick.ctaUrl;
     ctaLabel = pick.ctaLabel;
     ctaDesc = pick.ctaDesc;
@@ -402,7 +412,7 @@ async function main() {
     const slotIndex = now.getUTCDate() % ROTATION.length;
     const pick = ROTATION[slotIndex];
     const preview = await fetch(`${GATEWAY}/preview/${pick.slug}`).then((r) => r.json()).catch(() => ({}));
-    text = pick.format(preview, count, stats);
+    text = pick.format(preview, count, stats, gwVer);
     ctaUrl = pick.ctaUrl;
     ctaLabel = pick.ctaLabel;
     ctaDesc = `${count} live zero-key B2B, DeFi & Security APIs + instant Base USDC /shop checkout & 48h custom builds.`;
@@ -412,7 +422,7 @@ async function main() {
     const pick = AIMIRACLE_ROTATION[amIdx];
     text = pick.format(amStats);
     ctaUrl = pick.ctaUrl;
-    ctaLabel = pick.ctaLabel;
+    ctaLabel = typeof pick.ctaLabel === "function" ? pick.ctaLabel(amStats) : pick.ctaLabel;
     ctaDesc = pick.ctaDesc;
     console.log("Prepared AIMiracle post:", { amIdx, length: text.length, text });
   }
