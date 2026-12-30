@@ -153,6 +153,7 @@ const ROTATION = [
     slug: "hyperliquid-funding",
     ctaUrl: `${COINETNET_URL}/`,
     ctaLabel: "CoinEtnet — 7×24 Bilingual Crypto Wire + $19 USDC / 7d Self-Serve Sponsor Slot",
+    ctaDesc: "Live BTC/ETH/SOL headlines, 233-market Hyperliquid funding squeezes, EVM gas & DeFiLlama hacks — plus self-serve $19 Base USDC / 7d header sponsor slot.",
     format: (d) => {
       const top = (d.topExtremeFunding || d.items || [])[0];
       const coin = top?.coin || top?.symbol || "BTC/ETH/SOL";
@@ -176,6 +177,7 @@ const ROTATION = [
     slug: "polymarket-markets",
     ctaUrl: "https://rapidapi.com/%E9%AD%AF21/api/polymarket-live-prediction-markets-event-odds-api",
     ctaLabel: "Polymarket Live Prediction Markets & Event Odds API (RapidAPI $0–$99/mo)",
+    ctaDesc: "Structured Polymarket prediction market probabilities and live event odds via RapidAPI ($0 free tier to $99/mo) with zero upstream API keys.",
     format: (d, count) => {
       const item = (d.items || [])[0];
       const q = (item?.question || item?.title || "Live prediction markets").slice(0, 72);
@@ -186,6 +188,7 @@ const ROTATION = [
     slug: "sec-form-d",
     ctaUrl: "https://rapidapi.com/%E9%AD%AF21/api/sec-edgar-form-d-startup-funding-8-k-m-a-api",
     ctaLabel: "SEC EDGAR Form D Startup Funding & 8-K M&A API (RapidAPI $0–$99/mo)",
+    ctaDesc: "Real-time SEC EDGAR Form D startup funding and 8-K M&A JSON feed via RapidAPI ($0 free tier to $99/mo) for VC deal-flow and AI agents.",
     format: (d, count) => {
       const item = (d.items || [])[0];
       const issuer = item?.entityName || item?.companyName || item?.title || "new private placement";
@@ -197,6 +200,7 @@ const ROTATION = [
     slug: "crypto-market-regime",
     ctaUrl: "https://contra.com/s/lUWPL37O-serverless-crypto-de-fi-or-business-alert-telegram-bot",
     ctaLabel: "Custom Serverless Signal Bot ($150 · 48h · 0% Fee on Contra)",
+    ctaDesc: "Custom serverless crypto, DeFi, or business alert Telegram bot built on Cloudflare Workers in 48 hours ($150 flat · 0% platform fee on Contra).",
     format: (d, count) => {
       const regime = d.regime || d.marketRegime || "Live";
       const fg = toFiniteNumber(d.fearGreed?.value ?? d.fearGreedIndex);
@@ -208,6 +212,7 @@ const ROTATION = [
     slug: "github-repo-health",
     ctaUrl: "https://contra.com/s/UUbqrsEY-add-your-public-api-or-data-source-to-mcp-and-api-gateway-48h",
     ctaLabel: "Add Your Public API or Data Source to MCP & x402 Gateway ($49 · 48h)",
+    ctaDesc: "Wrap your public API or dataset into a production Streamable HTTP MCP tool and x402 REST endpoint in 48 hours ($49 flat · 0% fee on Contra).",
     format: (d, count) => {
       const repo = d.repo || d.repository || "open-source repos";
       const score = toFiniteNumber(d.healthScore ?? d.score);
@@ -276,6 +281,7 @@ const ROTATION = [
     slug: "github-repo-health",
     ctaUrl: `${ORBITGUARD_URL}/`,
     ctaLabel: ({ og }) => `${fmtOgName(og)} — Stellar Protocol 30 Soroban AI Agent Guardrail & MCP`,
+    ctaDesc: "Live Stellar Testnet Protocol 30 Soroban AI agent guardrail: 1,952B FIPS 204 ML-DSA-65 PQ guardian key, interactive red-team firewall, SHA-256 SLA micro-escrow & 6-tool /mcp.",
     format: (_d, count, stats, _gwVer, og) => {
       const stack = Number.isFinite(stats?.mcpCalls)
         ? `${fmtCountDash(count, "API")} / ${stats.mcpCalls}+ MCP stack`
@@ -287,6 +293,7 @@ const ROTATION = [
     slug: "solana-token-audit",
     ctaUrl: "https://safeswap-check.lushha21.workers.dev/",
     ctaLabel: "SafeSwap Check — Plain-English Solana Pre-Swap Safety & Blink",
+    ctaDesc: "Plain-English Solana pre-swap token safety check, RugCheck + GoPlus risk verdict, 5-fiat swap simulator & Solana Actions Blink — zero wallet connect.",
     format: (_d, count, stats) => {
       const stack = Number.isFinite(stats?.mcpCalls)
         ? `${fmtCountDash(count, "API")} / ${stats.mcpCalls}+ MCP gateway`
@@ -298,6 +305,7 @@ const ROTATION = [
     slug: "hyperliquid-funding",
     ctaUrl: "https://pooledge-solana.lushha21.workers.dev/",
     ctaLabel: "PoolEdge Solana — Live LP Fee APR vs Impermanent Loss & Perp Basis",
+    ctaDesc: "Compare Raydium, Orca & Meteora live LP Fee APR against OHLCV Impermanent Loss and cross-venue perp funding spreads (Hyperliquid vs dYdX vs OKX) — zero signup.",
     format: (_d, count) =>
       `PoolEdge Solana compares Raydium/Orca/Meteora live LP Fee APR against OHLCV-derived Impermanent Loss + cross-venue perp funding spreads (Hyperliquid vs dYdX vs OKX).\n\nZero signup. Built on Cloudflare Workers + ${fmtCountPrefix(count, "open data feeds")}:`,
   },
@@ -489,16 +497,24 @@ function resolveLabel(label, ctx) {
   return typeof label === "function" ? label(ctx) : label;
 }
 
-function validateRenderedSlot(tag, text, label, url, failures, { forbidZeroCounts = false } = {}) {
-  const combined = `${text} ${label}`;
+function resolveRotationDesc(item, ctx) {
+  if (item.ctaDesc) return resolveLabel(item.ctaDesc, ctx);
+  return `${fmtCountPrefix(ctx.count, "live zero-key B2B, DeFi & Security APIs")} + instant Base USDC /shop checkout & 48h custom builds.`;
+}
+
+function validateRenderedSlot(tag, text, label, desc, url, failures, { forbidZeroCounts = false } = {}) {
+  const combined = `${text} ${label} ${desc}`;
   const badToken = /\b(null|undefined|NaN)\b/.test(combined);
   const badZeroCount =
     forbidZeroCounts &&
     /\b0(-API|\s+(live\s+|zero-key\s+|official\s+)?APIs|\s+402\s+hits|\+\s*MCP|\s+verified\s+pages|\s+open\s+data\s+feeds|\s+active\s+wishes|\s+viral\s+heat|\+\s*cheers)\b/i.test(
       combined
     );
-  if (!text || text.length > 295 || !label || !url.startsWith("https://") || badToken || badZeroCount) {
-    failures.push(`${tag} invalid: len=${text?.length}, badToken=${badToken}, badZeroCount=${badZeroCount}, url=${url}, text=${text}`);
+  const mismatchedGatewayCard =
+    !url.startsWith(GATEWAY) &&
+    /\/shop checkout|live zero-key B2B, DeFi & Security APIs/i.test(desc || "");
+  if (!text || text.length > 295 || !label || !desc || !url.startsWith("https://") || badToken || badZeroCount || mismatchedGatewayCard) {
+    failures.push(`${tag} invalid: len=${text?.length}, badToken=${badToken}, badZeroCount=${badZeroCount}, mismatchedCard=${mismatchedGatewayCard}, url=${url}, desc=${desc}`);
   }
 }
 
@@ -582,21 +598,24 @@ async function runDryRunAll(telemetry) {
     for (const [i, item] of FLAGSHIP_ROTATION.entries()) {
       const text = item.format({ count, gwVer, stats, amStats, ce, og });
       const label = resolveLabel(item.ctaLabel, { count, gwVer, stats, amStats, ce, og });
+      const desc = resolveLabel(item.ctaDesc, { count, gwVer, stats, amStats, ce, og });
       checked++;
-      validateRenderedSlot(`${labelPrefix}:FLAGSHIP[${i}](${item.id})`, text, label, item.ctaUrl, failures, opts);
+      validateRenderedSlot(`${labelPrefix}:FLAGSHIP[${i}](${item.id})`, text, label, desc, item.ctaUrl, failures, opts);
     }
     for (const [i, item] of ROTATION.entries()) {
       const preview = useEmptyPreviews ? {} : previewCache.get(item.slug);
       const text = item.format(preview, count, stats, gwVer, og);
       const label = resolveLabel(item.ctaLabel, { count, gwVer, stats, amStats, ce, og });
+      const desc = resolveRotationDesc(item, { count, gwVer, stats, amStats, ce, og });
       checked++;
-      validateRenderedSlot(`${labelPrefix}:ROTATION[${i}](${item.slug})`, text, label, item.ctaUrl, failures, opts);
+      validateRenderedSlot(`${labelPrefix}:ROTATION[${i}](${item.slug})`, text, label, desc, item.ctaUrl, failures, opts);
     }
     for (const [i, item] of AIMIRACLE_ROTATION.entries()) {
       const text = item.format(amStats);
       const label = resolveLabel(item.ctaLabel, amStats);
+      const desc = resolveLabel(item.ctaDesc, amStats);
       checked++;
-      validateRenderedSlot(`${labelPrefix}:AIMIRACLE[${i}]`, text, label, item.ctaUrl, failures, opts);
+      validateRenderedSlot(`${labelPrefix}:AIMIRACLE[${i}]`, text, label, desc, item.ctaUrl, failures, opts);
     }
   };
 
@@ -654,7 +673,7 @@ async function main() {
     text = pick.format(preview, count, stats, gwVer, og);
     ctaUrl = pick.ctaUrl;
     ctaLabel = resolveLabel(pick.ctaLabel, { count, gwVer, stats, amStats, ce, og });
-    ctaDesc = `${fmtCountPrefix(count, "live zero-key B2B, DeFi & Security APIs")} + instant Base USDC /shop checkout & 48h custom builds.`;
+    ctaDesc = resolveRotationDesc(pick, { count, gwVer, stats, amStats, ce, og });
     console.log("Prepared Gateway post:", { slotIndex, slug: pick.slug, length: text.length, text });
   } else {
     const amIdx = now.getUTCDate() % AIMIRACLE_ROTATION.length;
